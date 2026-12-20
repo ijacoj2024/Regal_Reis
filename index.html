@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Nostre Any de Cites: 12 Mesos, 12 Plans</title>
+  <style>
+    /* =====================================================================
+       PALETA CÀLIDA DE NADAL I VARIABLES D'ESTIL
+       ===================================================================== */
+    :root {
+      --bg-page: #faf6ef;
+      --bg-card: #ffffff;
+      --bg-locked: #f4ede1;
+      --bg-warm: #f2e8d8;
+      --ink-main: #231f1b;
+      --ink-sub: #5c5349;
+      --ink-muted: #7c7165;
+      --crimson: #9b292b;
+      --crimson-dark: #7c1f20;
+      --pine: #2d5c45;
+      --pine-soft: #e8f2ec;
+      --gold: #b48228;
+      --border: #e5dac8;
+      --border-strong: #d3c3aa;
+      --shadow-sm: 0 6px 20px -10px rgba(35, 31, 27, 0.1);
+      --shadow-md: 0 14px 28px -10px rgba(35, 31, 27, 0.16);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --ease: 0.2s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =====================================================================
+       CAPÇALERA NADALENCA I DEDICATÒRIA
+       ===================================================================== */
+    .hero {
+      background: linear-gradient(180deg, #fffcf7 0%, var(--bg-warm) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 34px 0 28px;
+    }
+
+    .holiday-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(155, 41, 43, 0.09);
+      border: 1px solid rgba(155, 41, 43, 0.22);
+      color: var(--crimson);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-main);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 18px;
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--pine);
+    }
+
+    .dedication {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dedication-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .dedication-copy {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--ink-main);
+    }
+
+    /* =====================================================================
+       CONTROLS DE SIMULACIÓ I COMPTADOR
+       ===================================================================== */
+    .control-panel {
+      margin-top: 22px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .counter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .counter-pill {
+      background-color: var(--bg-warm);
+      border: 1px solid var(--border);
+      color: var(--ink-main);
+      font-size: 1.02rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    .counter-note {
+      font-size: 0.9rem;
+      color: var(--ink-sub);
+    }
+
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-warm);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--ease);
+    }
+
+    .mode-btn:hover {
+      border-color: var(--crimson);
+      background-color: #fff8ef;
+    }
+
+    .mode-btn.is-active {
+      background-color: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -6px rgba(155, 41, 43, 0.5);
+    }
+
+    .mode-btn.unlock-btn.is-active {
+      background-color: var(--pine);
+      border-color: var(--pine);
+      box-shadow: 0 6px 16px -6px rgba(45, 92, 69, 0.5);
+    }
+
+    /* =====================================================================
+       AVÍS EN CLICAR UN MES TANCAT
+       ===================================================================== */
+    .alert-banner {
+      margin-top: 16px;
+      background-color: #fff5e5;
+      border: 1px solid #e6c690;
+      color: #5b3c0b;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .alert-banner.is-open {
+      display: flex;
+    }
+
+    .alert-close {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .alert-close:hover {
+      background-color: rgba(0, 0, 0, 0.06);
+    }
+
+    /* =====================================================================
+       GRAELLA DELS 12 MESOS
+       ===================================================================== */
+    .calendar-area {
+      padding: 28px 0 56px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .calendar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .calendar-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+    }
+
+    .card.is-locked {
+      background-color: var(--bg-locked);
+      cursor: pointer;
+    }
+
+    .card.is-locked:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold);
+    }
+
+    .card.is-unlocked:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card.is-completed {
+      border-color: rgba(45, 92, 69, 0.45);
+      background-color: #f7fbf9;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .month-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .clue-visual {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-warm);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    .month-index {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .month-title {
+      margin: 2px 0 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .pill-locked {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--crimson);
+      background-color: rgba(155, 41, 43, 0.09);
+      border: 1px solid rgba(155, 41, 43, 0.22);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .pill-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--pine);
+      background-color: var(--pine-soft);
+      border: 1px solid rgba(45, 92, 69, 0.28);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .clue-box {
+      margin-top: 16px;
+      background-color: rgba(255, 255, 255, 0.75);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .clue-tag {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .clue-text {
+      margin: 0;
+      font-size: 0.94rem;
+      font-style: italic;
+      color: var(--ink-main);
+    }
+
+    .plan-box {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .plan-heading {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .plan-copy {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-sub);
+    }
+
+    .plan-copy a {
+      color: var(--pine);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .plan-copy a:hover {
+      color: var(--crimson);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-hint {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .done-toggle {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-warm);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      margin-left: auto;
+      transition: all var(--ease);
+    }
+
+    .done-toggle:hover {
+      border-color: var(--pine);
+      background-color: var(--pine-soft);
+      color: var(--pine);
+    }
+
+    .done-toggle.is-done {
+      background-color: var(--pine);
+      border-color: var(--pine);
+      color: #ffffff;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-warm);
+      padding: 20px 0;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--ink-sub);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="holiday-badge">
+        <span>🎄</span>
+        <span>Regal de Nadal · 12 Mesos, 12 Plans</span>
+      </div>
+      <h1 class="hero-title">El Nostre Any de Cites: 12 Mesos, 12 Plans</h1>
+      <p class="hero-subtitle">Un any sencer per compartir passes, descobertes i moments junts.</p>
+
+      <div class="dedication">
+        <span class="dedication-label">Dedicatòria de Nadal</span>
+        <p class="dedication-copy">
+          Bon Nadal! Aquesta motxilla porta a dins el punt de partida i aquest codi obre dotze cites per anar gaudint mes a mes al llarg de tot l’any.
+        </p>
+      </div>
+
+      <div class="control-panel" role="region" aria-label="Controls de simulació del calendari">
+        <div class="counter-group">
+          <span id="openCounter" class="counter-pill">0 / 12 mesos oberts</span>
+          <span id="modeDescription" class="counter-note">
+            Cada càrrega o refresc comença sempre amb tots els mesos tancats.
+          </span>
+        </div>
+
+        <div class="toggle-group">
+          <button
+            id="btnModeLocked"
+            type="button"
+            class="mode-btn is-active"
+            aria-pressed="true"
+            onclick="setSimulationMode(false)"
+          >
+            <span>🔒</span>
+            <span>Simulació: Tot tancat</span>
+          </button>
+          <button
+            id="btnModeUnlocked"
+            type="button"
+            class="mode-btn unlock-btn"
+            aria-pressed="false"
+            onclick="setSimulationMode(true)"
+          >
+            <span>🔓</span>
+            <span>Simulació: Desbloquejar tot</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="lockedAlert" class="alert-banner" role="status" aria-live="polite">
+        <span id="lockedAlertText"></span>
+        <button type="button" class="alert-close" aria-label="Tancar avís" onclick="closeLockedAlert()">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="calendar-area">
+    <div class="wrap">
+      <div id="calendarGrid" class="calendar-grid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      El Nostre Any de Cites: 12 Mesos, 12 Plans · Edició de Nadal
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Dades base i paquets xifrats per mes: els títols i descripcions dels plans
+     * no estan en text pla dins l'HTML; es desxifren en introduir el codi del mes.
+     * Tu pots editar lliurement aquest fitxer o desar els paquets en un JSON extern.
+     */
+    const MONTHS_META = [
+      {
+            "month": "Gener",
+            "icon": "🎒",
+            "clue": "Pas ferm, motxilla nova a l’esquena i entrenament per fer cames",
+            "codeHash": "9d61fe8c58ea530d9b43cf06fda519cffd38c3cad97960e140798b5e3307bedf",
+            "lockedPayload": "pcETQS7ZKJC2yP5cl9K0lNbONyoLTP14sy9iyywEFdv+hwIIKscowu2avXqQZXXRyMoobwRU/VLyMc4UeAkUmo2CCVwz1CrdrsT8O53DtZLKxio7DFezM6l8L/o5ABjUv4cGCD5XzSvphqhrnMinnN3BLm9NDz+RAG09mTMAUdv+rwYIDtQh0+WJ/HbZkyRxK5d6JAgYvH2zDGzLO00V37LDIUczzWSS/I2uOYnUqYfZ3XoiCkyleP8wbJV4ABjOtIwJW3rcbdHthB++mNLmkNXNej+mlb5/+j8t1ngZFMizjEdLO9ko3PjG/CWYhq6D3clnE0dQqWXjLzeWdxsY1r+NCF47my7T+Me4cIvDpYXX3TNgAV2pcP8wMtA8UEWK7NRedHiVOdP+j7ltxPrkrtrDOyEOZP8x4TlhhARPH9WxkwJGP8dt3OOauX+c1LSUyvN4cSNRqWnyfGnceCEQmoqCC0kz1HGd7db8206G+pCYxygqAwWBM/soeckrV16VroIVSymbKdvuifJ6mNLpktmALSoHF7t++iRRm3gZEMi5hhMVBpcS0OCJsnKlhOaD3cNnE0dWsn7jOWPcKk0f1ayGAU0oxyjA0MriX5DSvpCYyz8jRWi8Y/B8adw0TTfVt5tbBzuLY5Dx"
+      },
+      {
+            "month": "Febrer",
+            "icon": "✨",
+            "clue": "Un moment per desconnectar de la rutina i deixar-se portar per una història",
+            "codeHash": "60db90cd026cf475682db39b3cedf1f36386e0ce137f4c4fd0eb29651f3dc68a",
+            "lockedPayload": "5GPxIembgz//qjiI+ab0fgCzkx5NRBLUTS0SaGuwJHe/Y+Et7pSUdLX+c6T+6qszQ9KbEE0FU5BdYxApa7BqOr8l4Gj+noh4qOs6qrC+9GYT9tUEUUQSwE1hs750Eqs46i3kaOyCgz2p4zq9+ab2ZgizkRQfQkfDXC0YKX60dHvqL6Ul8oTGcuX/dOvzqffQybOQHx9EUdFKbAMnOqw="
+      },
+      {
+            "month": "Març",
+            "icon": "🥂",
+            "clue": "El teu mes especial, una vetllada màgica i un brindis per celebrar-ho junts",
+            "codeHash": "59c04f2d0b8ca3822498f27133564cf6cbf7e5f527b32e6cbe00b9ce3bcfd322",
+            "lockedPayload": "1yRoPTSHAuAUakGE0Z36KHk0/XLnyK+vdaww197o83eMdXMkIZlHpszK+qbQmu8oeTO8Q++E5+MypDzD1e66bthvczpi0UfgbS8PotyB+C5ig24R4kRLWnGuMMbT7qB/3m88NS2JR7dAagCo0JD8P39gnlDowqemfKk+2MK8sj7AZzw4LJ4K4kovQ6vbgLkoeDC4XevDuON54Czelu+8bs10PDEzmwKhRysP586f/CpqNK4fppqq43iyPNaLwPF22HJsJ3rESKRLPAa1y4O3LmQt8lypl/n1J/Vp7JS8p3/eYXkgfbdFnUwmAqnVr7tteSWxDNqEpax/sDze0+7zcMN0eTIlmRWnXBZB+f2S9ylnJbFY4c6/+TCMNpDb+blx3iZ4MWCHCLEOclP7kZKnbcn3/Q3nhqOxdaZk7JT0p2rcdSZ7b40CtEs4FreQkPYgJC3yB7KX+PconHuQwv2heclyIQhitAWuTyQIm5zT6yhnfYET6Mmks3WuPMKW8rxsyWB5JjKOFZ4MdCy33Zpa/ity/VCm4K61dbJln9ei/TzR"
+      },
+      {
+            "month": "Abril",
+            "icon": "🌹",
+            "clue": "Perfum de primavera, llibre o flors i un detall per caminar",
+            "codeHash": "bf4b79fc6adafe2ed477c24080d01143b31dbe1a75ff95c595b5bf341ee695cd",
+            "lockedPayload": "bUWO5kkDWD2/wJ7JXf5eNxOXe9bGp1VDEDgoCVsmvjFiDpXhH1UdPdePz/sc/ktjLIpo3oOlDA0SMCETWiayYXlHnupJDlFzpYbQ9U7xRjg9nSnYzvcdoJ98JFpNOvclcxOb41FPTW1GQN/uVfMKZzyKKdHO6BANUy5tFRgysjM2Aon/Uh1JMaed"
+      },
+      {
+            "month": "Maig",
+            "icon": "🏛️",
+            "clue": "Passejada per façanes amb història i bona taula al cor de la ciutat",
+            "codeHash": "cab0295d1da4e021b3bafbb7c615239a77e35152923b7c8999ca84266c7b48c8",
+            "lockedPayload": "bKStrJRO6UY6xtQDUnyI9085QuhYovzfHFbRhsDval83xLi3g0fgC26H1i8Be4DpTy8B5BXv/N8dW8qcxPojUXmk4+XCdOUXaZKXZkA/nOkOOEehU6T7005V15HR/CRXZPK45YECzgVyhZMqTnGIqw4tQrtGqPHdTkzKlNr/P1d7pqmgjALvAW6ShCMBdsnlQTMDrFyj+chOSNSQ0+8+TTmm5aTASv4BZtuqZElrnfddZwznQrrvlA1Zy5TW7z5Se+n3oJMN7wUvkJMoRX7E4kApUalRqOuVMhqYgdX8LVtju4Xnv0DgBW6NqmQBbYzrEwEBplqi6N8AXcrV2uE4W3Hjq7eFUNBGPqWXNUA/q+ZaMU8LhvG321AWmog="
+      },
+      {
+            "month": "Juny",
+            "icon": "🥽",
+            "clue": "Una escapada fora de la realitat per viatjar sense moure’ns de la ciutat",
+            "codeHash": "0345f399b35231c7d786f850ecf0061cc539ae8811863f7009944f4b0d5d1912",
+            "lockedPayload": "uUwmWXlqtIDno239X04wncit9YZ1JvcnDXV18cS6tUWjQnJVfmWw0rznLphCUHWCzhoyyH9v9GIDbXz1lq+uVrENMxIhJvPGuPAsyk5OIYbOAH/SNm3FaBZscfDX6bld4gM9RGImt8uz8G/ZB3w0ncILMYd4LrZ3AWo44t+8rlbiGzxRLWOp0rjxJnuPUDaGwE40hXsq5HQNbnm02em4VuIcN1Fhb6XDqaM50VVKII7NTjiGNi76cwU4fPHQoLJaoQeRgyEmose69ibcRh4xDSH3KIZ3b/RiA2189ZavrlaxDTMQbGSwzK6jK90HSjqdzw8vxjZz9ycMan3yi5X+W7YaIkM3Kf7EuPUqylJOe4zOA3KFOXinNVQpLavVuYNfowA2WWNhjtGy9j3bQgMwjM0HLZt5YvNpEH1q4Negsl6nACYWeHK8/a7sOspEW2iIxAM0hn9h8WgLf3TxkLyoXp0DN1Rkc7yfsvEo2UlXNrODTimJZCjzc1lEOsvUpb1dqTJwEH9jvZ+BoSHXSE4wgcQcfYZ5PfNhAWpq8cSV/g2HDT5ZfXW+gp/iPdtCUjqBwE48yFAq4GIWJDf1iOf+Tg=="
+      },
+      {
+            "month": "Juliol",
+            "icon": "🌙",
+            "clue": "Una nit d’estiu sota el cel obert, bon sopar i mirades cap amunt",
+            "codeHash": "cf92c8da281aa893a9d6be3e677f77c8643b26bcb9e601f2dafb14361d6cfeb8",
+            "lockedPayload": "EEiAFJMnp+O/0hTKmqzH5J4KnUppmR+JA4te4KYVuhGJ6m0YlD+nrfbSV7mZPiYP8QHOQHmcG48amFSpI8f4BwpI2F3FL6ey5oBf6YG1yficWZ0HWIUKmgfKXKkBx/YBSw6RXaQkrq32l0T2mb2KtsgKzkx/i1qcAINc7QSG81UECIcYlT2jouwxhbmRucq23QbRBWWFGY8AmFOpBMv4VQ4G1AmCJ6ey5p1G8NW4w7bSgT28RIgJngecXP0K1PNVLQuWD4Zl4v3k0l7rkLqbypwLyVF7mUDUWp1K/kvV7hAZBJURjirsouqfGfqU89X5zgLPViaLF5lYj079F8P2GQ4Z2hWTJq6dp9JC+Ie7w+KDP596aYYblR62H6kXw/ZIN0iaEog7p6/ggBb3mq7D8NsRz0B5tljFJoVN6BeG+xgJSrEOkzmnremXRbndk8Tl2xHLRH+FCJJVrFzrF8ezSUQLylPFNg=="
+      },
+      {
+            "month": "Agost",
+            "icon": "🧭",
+            "clue": "Etapa gran i camí compartit fins a arribar a meta",
+            "codeHash": "b04eb60c1f20c8aa766f1a8b4e1444285fa23905841a47a75cfae3e1ab44ef86",
+            "lockedPayload": "pn3KJFGHuUxF5UG+Vj9gih+wo+Vifptm7Yxsxa/CQVmvLdcsBQlc/V+WApNDO8JAUP3k6RE9kXf3jnnD/557V7N9hG0HuLUdX6AXnEc30Adcu6u1UG2Be+CIeIr/j34Ynj7TjojLuAtflgKTQzvCQFD07vQG/XWBtt8rzm1qi1m6MM05DMu9Ax3lAJhbN8FVXrevBoI/kGH0iGjD7oYyXbN/3z9Xgr4PDeUC3WQzzVNWtaGqHz2I"
+      },
+      {
+            "month": "Setembre",
+            "icon": "🌿",
+            "clue": "Un cap de setmana per desconnectar entre el blau, les passes i el descans",
+            "codeHash": "1399ee0ee8f46623835ad9af32436e51de5df2d18a4536a5f1a023f9d0427176",
+            "lockedPayload": "oQhskc6UUAu+CM0NPZg/TnjWqPy/guSSwzhmLNce7yC+yJhh0pdBTOgKw25+kZmQO8CkrLmE5ZiAIi8u/AT4YapLfJmanNepHV2Bbj+UjMM81+2vqJnnl8x5L3zcBbtmv1g4jdTYQVvlRc8qOdWfgjVxYPypiKqEzXZrbZlf62+uWX2KmpkVReUIrCEvgZ3DGsCsqqzN5dbDOGNtmTT0c65LOLzbjUdI4EnGYnyGk5M5wO217YnvhcF5YX/YBbt1tEs4ltOMFU1mqHYmM4GZj3aQsA=="
+      },
+      {
+            "month": "Octubre",
+            "icon": "🍂",
+            "clue": "Colors de tardor, ombra d’arbres i una pausa a la muntanya o al bosc",
+            "codeHash": "accc62f9d36d5e4af694021212cddc6833c60fcb35b6deadb3957bc5b07391ba",
+            "lockedPayload": "5Wn5l0axSgzrkFm0BDm3LraWKRKpY/Ny+UHBuwc9+Z/qKuOHU/1LS/HEGpUPJLFl/tcrF6Aw8m/jUpW9SD6uy75pzp9ftEFPtdFbhAI5oDK+lntToSaxaetQhbtVcKSS8Satm179f0+j01uDictaCL40oQGhLP18qk3BuMXQFbTsJuSKU/1LS/HcGsc/Oaopu4NoB+xj4Xj4Aoa1UjTlg74v6N5eP6+3sNkJgksnry6nhWxTrGP3ePgClLpGcPyQ6zjs3kK4Qw6y0RYkxmXhOg=="
+      },
+      {
+            "month": "Novembre",
+            "icon": "♨️",
+            "clue": "Aigua tèbia, calma i recolliment per deixar enrere el fred",
+            "codeHash": "7b0a07bb504e44f0095bcd1a0c5e4acf86cf2911f5350d37ff2d83358043b039",
+            "lockedPayload": "VxYxqMKwZH/UShD3D6MhE7Z2VJGT6w4j1zN8+jbsMX5PQSy1lqhkL4MLXoZG8HAeELYXhxgb4znIPH6vNq0MbV5QJOHZ/Gw8mqmfhA61chkctxeAGB+3JMIgMfR6rzEsTV0itNf8YjyCD1zQC/AiHwflEJACCPg+yTc/4Xf9eGUMVySzxLlmPJxKQs0GtSFaFKcVmwJL8zWHPr4Vj+cxeklGK++W4GB9hhhXwleMcBIBsQSGS0S4J9AlcuFz/TVpX1kqr8K+czSBRFHLB/8OWFWxFYcWDuNt+3AD93ruNmdwFmWz07A8AcwEXcsatTwfB+UamgMO8TXVIDnnSq1mWElGKKTF/EwygB5Q1gMT4UZapErVs9y3bMZyNOdz6WVQDlwxtcavO3LBC0PRC6Q9FBymWYYBCrkzyD9zyTSvLG1eUyC1i4AjAowGU8oBjHBaB6AYyC1J+T/IIjn7c/14YkNGIKfTrnM4nDYQmiuhJxsBqhqcEle4MZlyniI2szksREYgp4uAIzWaHkLXUP99DQKyWpQAHuI9iTcvunPhLH5NUCSymLR1MII2EIQesSAdELFJqVM09TzGPDfJNK8qaUAJGePYs24tiwRX1kq+PQgQoxGHAw7lDIVsHeRj+jUsf0Qk/Zm9P30s3RKYC/A6CBCjSalTA+Mk1yFmujn4L3sCVySs1K5oMZ0aU9YB/jEVGOoXlF4c8jzLMDn8eOh3UA4UMaDEu2Qp0zYQ+wi8MxQemVbVAw77bftwMvp5/z1iSUZlr9muZDuLGEDBGIxwRCKgGJkTDv4+wHIP5XevG21BVjeo2q8hDY8YWZhFsWxUV7g="
+      },
+      {
+            "month": "Desembre",
+            "icon": "☕",
+            "clue": "Llums de festa, parades d’un poble català i tassa ben calenta",
+            "codeHash": "7b926129359191a6ddf5120cce24845fab34aa9d9b985ff8d608f8a82985965c",
+            "lockedPayload": "yfI914sgzLhPjf/VhocLL6o0B53t5uzYgC6sNy0aZ+/TpCiemyna/BDZvLHD1UhrqyJEoeXy+d3PKa51YltY4sGjLNeYbNn/B42o/Y7VDGa8MAe36aLD1cQm4G8jFGqj3rw804xswLoFzK/yi5AZL6o0B7Xp8fnVjGf+Ki8YfOLcpGnSnmzd+wfJvLOOmAgvtj5EvODj+dWAI+k8JBx84pzyNA=="
+      }
+];
+
+    const STORAGE_UNLOCKED_KEY = 'any_de_cites_unlocked_codes_2027';
+    const STORAGE_DONE_KEY = 'any_de_cites_done_2027';
+
+    async function sha256Hex(str) {
+      const data = new TextEncoder().encode(str);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+
+    async function keyBytesFromCode(idx, normCode) {
+      const data = new TextEncoder().encode(`KEY_ANY_CITES_2027:${idx}:${normCode}`);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return new Uint8Array(hashBuffer);
+    }
+
+    async function decryptPlanPayload(idx, normCode, b64Cipher) {
+      const key = await keyBytesFromCode(idx, normCode);
+      const binStr = atob(b64Cipher);
+      const cipherBytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) {
+        cipherBytes[i] = binStr.charCodeAt(i);
+      }
+      const plainBytes = new Uint8Array(cipherBytes.length);
+      for (let i = 0; i < cipherBytes.length; i++) {
+        plainBytes[i] = cipherBytes[i] ^ key[i % key.length];
+      }
+      const jsonStr = new TextDecoder().decode(plainBytes);
+      return JSON.parse(jsonStr);
+    }
+
+    function loadUnlockedMap() {
+      try {
+        const raw = localStorage.getItem(STORAGE_UNLOCKED_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveUnlockedMap(mapObj) {
+      try {
+        localStorage.setItem(STORAGE_UNLOCKED_KEY, JSON.stringify(mapObj));
+      } catch (e) {}
+    }
+
+    function loadDoneSet() {
+      try {
+        const raw = localStorage.getItem(STORAGE_DONE_KEY);
+        if (!raw) return new Set();
+        const arr = JSON.parse(raw);
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveDoneSet(doneSet) {
+      try {
+        localStorage.setItem(STORAGE_DONE_KEY, JSON.stringify(Array.from(doneSet)));
+      } catch (e) {}
+    }
+
+    const state = {
+      unlockedPlans: {},   // idx -> { title, description }
+      savedCodes: loadUnlockedMap(), // idx -> normCode
+      doneSet: loadDoneSet(),
+      errors: {}         // idx -> missatge d'error
+    };
+
+    async function hydrateSavedCodes() {
+      for (let idx = 0; idx < MONTHS_META.length; idx++) {
+        const savedCode = state.savedCodes[idx];
+        if (!savedCode) continue;
+        const normCode = String(savedCode).trim().toUpperCase();
+        const digest = await sha256Hex(`ANY_CITES_2027:${idx}:${normCode}`);
+        if (digest === MONTHS_META[idx].codeHash) {
+          try {
+            const payload = await decryptPlanPayload(idx, normCode, MONTHS_META[idx].lockedPayload);
+            state.unlockedPlans[idx] = payload;
+          } catch (e) {
+            delete state.savedCodes[idx];
+          }
+        } else {
+          delete state.savedCodes[idx];
+        }
+      }
+      saveUnlockedMap(state.savedCodes);
+      syncCounter();
+      renderCards();
+    }
+
+    function syncCounter() {
+      const counter = document.getElementById('openCounter');
+      const desc = document.getElementById('modeDescription');
+      const openTotal = Object.keys(state.unlockedPlans).length;
+      counter.textContent = `${openTotal} / ${MONTHS_META.length} mesos oberts`;
+      if (desc) {
+        desc.textContent = 'Introdueix el codi del mes que rebràs per correu per desbloquejar el pla corresponent.';
+      }
+    }
+
+    function setSimulationMode(unlock) {
+      // Es manté per compatibilitat visual de controls, però el desbloqueig es fa per codi mensual
+      const banner = document.getElementById('lockedAlert');
+      if (banner) {
+        const text = document.getElementById('lockedAlertText');
+        text.textContent = unlock
+          ? 'Cada mes es desbloqueja introduint el codi mensual enviat per correu (no hi ha desbloqueig massiu sense codi).'
+          : 'Els mesos sense codi validat continuen bloquejats mostrant només la pista.';
+        banner.classList.add('is-open');
+      }
+    }
+
+    function showLockedAlert(monthName) {
+      const banner = document.getElementById('lockedAlert');
+      const text = document.getElementById('lockedAlertText');
+      text.textContent = `${monthName} està bloquejat. Introdueix el codi de verificació del mes per veure’n el pla.`;
+      banner.classList.add('is-open');
+    }
+
+    function closeLockedAlert() {
+      const banner = document.getElementById('lockedAlert');
+      banner.classList.remove('is-open');
+    }
+
+    async function unlockMonthWithCode(event, idx) {
+      event.preventDefault();
+      event.stopPropagation();
+      const input = document.getElementById(`code-input-${idx}`);
+      if (!input) return;
+
+      const normCode = input.value.trim().toUpperCase();
+      if (!normCode) {
+        state.errors[idx] = 'Escriu el codi del mes.';
+        renderCards();
+        return;
+      }
+
+      const digest = await sha256Hex(`ANY_CITES_2027:${idx}:${normCode}`);
+      if (digest !== MONTHS_META[idx].codeHash) {
+        state.errors[idx] = 'Codi incorrecte per a aquest mes.';
+        renderCards();
+        const retryInput = document.getElementById(`code-input-${idx}`);
+        if (retryInput) retryInput.focus();
+        return;
+      }
+
+      try {
+        const payload = await decryptPlanPayload(idx, normCode, MONTHS_META[idx].lockedPayload);
+        state.unlockedPlans[idx] = payload;
+        state.savedCodes[idx] = normCode;
+        delete state.errors[idx];
+        saveUnlockedMap(state.savedCodes);
+        closeLockedAlert();
+        syncCounter();
+        renderCards();
+      } catch (e) {
+        state.errors[idx] = 'No s’ha pogut validar el codi.';
+        renderCards();
+      }
+    }
+
+    function toggleDone(event, idx) {
+      event.stopPropagation();
+      if (!state.unlockedPlans[idx]) return;
+
+      if (state.doneSet.has(idx)) {
+        state.doneSet.delete(idx);
+      } else {
+        state.doneSet.add(idx);
+      }
+      saveDoneSet(state.doneSet);
+      renderCards();
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+
+      MONTHS_META.forEach((meta, idx) => {
+        const unlockedPlan = state.unlockedPlans[idx];
+        const isUnlocked = Boolean(unlockedPlan);
+        const isDone = isUnlocked && state.doneSet.has(idx);
+        const numLabel = String(idx + 1).padStart(2, '0');
+        const errMsg = state.errors[idx] || '';
+
+        const card = document.createElement('article');
+        card.className = `card ${isUnlocked ? 'is-unlocked' : 'is-locked'} ${isDone ? 'is-completed' : ''}`;
+
+        const headerHtml = `
+          <div class="card-header">
+            <div class="month-meta">
+              <div class="clue-visual" aria-hidden="true">${meta.icon}</div>
+              <div>
+                <span class="month-index">Mes ${numLabel}</span>
+                <h2 class="month-title">${meta.month}</h2>
+              </div>
+            </div>
+            ${
+              isUnlocked
+                ? `<span class="pill-open"><span>🔓</span><span>Desbloquejat</span></span>`
+                : `<span class="pill-locked"><span>🔒</span><span>Bloquejat</span></span>`
+            }
+          </div>
+        `;
+
+        if (!isUnlocked) {
+          card.innerHTML = `
+            <div>
+              ${headerHtml}
+              <div class="clue-box">
+                <span class="clue-tag">Pista de Nadal</span>
+                <p class="clue-text">“${meta.clue}”</p>
+              </div>
+              <form onsubmit="unlockMonthWithCode(event, ${idx})" style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+                <label for="code-input-${idx}" style="font-size: 0.78rem; font-weight: 700; color: var(--ink-sub);">
+                  Codi de verificació (${meta.month})
+                </label>
+                <div style="display: flex; gap: 8px;">
+                  <input
+                    id="code-input-${idx}"
+                    type="text"
+                    placeholder="Introdueix el codi"
+                    autocomplete="off"
+                    style="flex: 1; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: #fff; font-family: inherit; font-size: 0.9rem; color: var(--ink-main);"
+                  />
+                  <button
+                    type="submit"
+                    style="appearance: none; border: 1px solid var(--crimson); background: var(--crimson); color: #fff; font-family: inherit; font-size: 0.85rem; font-weight: 600; padding: 8px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap;"
+                  >
+                    Obrir
+                  </button>
+                </div>
+                ${errMsg ? `<span style="font-size: 0.8rem; color: var(--crimson); font-weight: 600;">${errMsg}</span>` : ''}
+              </form>
+            </div>
+            <div class="card-footer">
+              <span class="card-hint">Pendent del codi mensual</span>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div>
+              ${headerHtml}
+              <div class="plan-box">
+                <h3 class="plan-heading">${unlockedPlan.title}</h3>
+                <p class="plan-copy">${unlockedPlan.description}</p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button
+                type="button"
+                class="done-toggle ${isDone ? 'is-done' : ''}"
+                aria-pressed="${isDone ? 'true' : 'false'}"
+                onclick="toggleDone(event, ${idx})"
+              >
+                ${isDone ? '✓ Fet' : 'Marcar com a Fet'}
+              </button>
+            </div>
+          `;
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      syncCounter();
+      renderCards();
+      hydrateSavedCodes();
+    });
+  </script>
+</body>
+</html>
