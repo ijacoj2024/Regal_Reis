@@ -492,31 +492,8 @@
         <div class="counter-group">
           <span id="openCounter" class="counter-pill">0 / 12 mesos oberts</span>
           <span id="modeDescription" class="counter-note">
-            Cada càrrega o refresc comença sempre amb tots els mesos tancats.
+            Introdueix el codi del mes que rebràs per correu per desbloquejar el pla corresponent.
           </span>
-        </div>
-
-        <div class="toggle-group">
-          <button
-            id="btnModeLocked"
-            type="button"
-            class="mode-btn is-active"
-            aria-pressed="true"
-            onclick="setSimulationMode(false)"
-          >
-            <span>🔒</span>
-            <span>Simulació: Tot tancat</span>
-          </button>
-          <button
-            id="btnModeUnlocked"
-            type="button"
-            class="mode-btn unlock-btn"
-            aria-pressed="false"
-            onclick="setSimulationMode(true)"
-          >
-            <span>🔓</span>
-            <span>Simulació: Desbloquejar tot</span>
-          </button>
         </div>
       </div>
 
@@ -734,18 +711,6 @@
       counter.textContent = `${openTotal} / ${MONTHS_META.length} mesos oberts`;
       if (desc) {
         desc.textContent = 'Introdueix el codi del mes que rebràs per correu per desbloquejar el pla corresponent.';
-      }
-    }
-
-    function setSimulationMode(unlock) {
-      // Es manté per compatibilitat visual de controls, però el desbloqueig es fa per codi mensual
-      const banner = document.getElementById('lockedAlert');
-      if (banner) {
-        const text = document.getElementById('lockedAlertText');
-        text.textContent = unlock
-          ? 'Cada mes es desbloqueja introduint el codi mensual enviat per correu (no hi ha desbloqueig massiu sense codi).'
-          : 'Els mesos sense codi validat continuen bloquejats mostrant només la pista.';
-        banner.classList.add('is-open');
       }
     }
 
