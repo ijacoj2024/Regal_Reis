@@ -416,6 +416,33 @@
       color: var(--ink-muted);
     }
 
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .lock-toggle {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all var(--ease);
+    }
+
+    .lock-toggle:hover {
+      border-color: var(--crimson);
+      background-color: rgba(155, 41, 43, 0.08);
+      color: var(--crimson);
+    }
+
     .done-toggle {
       appearance: none;
       border: 1px solid var(--border-strong);
@@ -427,7 +454,6 @@
       padding: 8px 14px;
       border-radius: var(--radius-pill);
       cursor: pointer;
-      margin-left: auto;
       transition: all var(--ease);
     }
 
@@ -753,6 +779,15 @@
       renderCards();
     }
 
+    function lockMonth(event, idx) {
+      event.stopPropagation();
+      delete state.unlockedPlans[idx];
+      delete state.savedCodes[idx];
+      saveUnlockedMap(state.savedCodes);
+      syncCounter();
+      renderCards();
+    }
+
     function renderCards() {
       const grid = document.getElementById("calendarGrid");
       grid.innerHTML = "";
@@ -815,12 +850,24 @@
         if (!isOpen) {
           footer.innerHTML = '<span class="card-hint">Pendent del codi mensual</span>';
         } else {
+          const actions = document.createElement("div");
+          actions.className = "card-actions";
+
+          const lockBtn = document.createElement("button");
+          lockBtn.type = "button";
+          lockBtn.className = "lock-toggle";
+          lockBtn.textContent = "Tancar";
+          lockBtn.addEventListener("click", (e) => lockMonth(e, idx));
+
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "done-toggle " + (isDone ? "is-done" : "");
           btn.textContent = isDone ? "✓ Fet" : "Marcar com a fet";
           btn.addEventListener("click", (e) => toggleDone(e, idx));
-          footer.appendChild(btn);
+
+          actions.appendChild(lockBtn);
+          actions.appendChild(btn);
+          footer.appendChild(actions);
         }
 
         card.appendChild(header);
