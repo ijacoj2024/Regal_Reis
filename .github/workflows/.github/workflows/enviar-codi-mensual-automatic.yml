@@ -10,15 +10,58 @@ jobs:
   enviar-codi:
     runs-on: ubuntu-latest
     steps:
-      - name: Descarregar repositori
-        uses: actions/checkout@v4
-
-      # Aquí va el teu pas d'enviament automàtic del mes actual (sense demanar mes manualment)
-      # Exemple orientatiu si tens un script que llegeix el mes actual i el destinatari:
-      - name: Enviar codi del mes actual
+      - name: Enviar correu amb el codi del mes
         env:
+          SMTP_EMAIL: ${{ secrets.SMTP_EMAIL }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          DESTINATARI_EMAIL: "mijmacsoj@gmail.com"
           CODIS_JSON: ${{ secrets.CODIS_JSON }}
-          CORREU_DESTI: "mijmacsoj@gmail.com"
+          MES_PROVA: ""
         run: |
-          echo "Executant enviament automàtic cap a $CORREU_DESTI..."
-          # Substitueix aquesta línia per la comanda real del teu script (p.ex. python enviar.py o node enviar.js)
+          python3 - << 'EOF'
+          import datetime
+          import json
+          import os
+          import smtplib
+          from email.message import EmailMessage
+
+          mesos_cat = {
+              1: "Gener", 2: "Febrer", 3: "Març", 4: "Abril",
+              5: "Maig", 6: "Juny", 7: "Juliol", 8: "Agost",
+              9: "Setembre", 10: "Octubre", 11: "Novembre", 12: "Desembre"
+          }
+
+          if os.environ.get("MES_PROVA", "").strip():
+              mes_num = int(os.environ["MES_PROVA"].strip())
+          else:
+              mes_num = datetime.datetime.now(datetime.timezone.utc).month
+
+          codis = json.loads(os.environ["CODIS_JSON"])
+          codi = codis.get(str(mes_num))
+          if not codi:
+              raise ValueError(f"No s'ha trobat cap codi per al mes {mes_num}")
+
+          nom_mes = mesos_cat[mes_num]
+          url_web = "https://ijacoj2024.github.io/Regal_Reis/"
+
+          msg = EmailMessage()
+          msg["Subject"] = f"El Nostre Any de Cites · Codi de {nom_mes} 2027"
+          msg["From"] = os.environ["SMTP_EMAIL"]
+          msg["To"] = os.environ["DESTINATARI_EMAIL"]
+          msg.set_content(
+              f"Bon dia!\n\n"
+              f"Ja tenim aquí el codi per desbloquejar el pla de {nom_mes} de 2027:\n\n"
+              f"Codi: {codi}\n\n"
+              f"Pots obrir el calendari aquí: {url_web}\n"
+          )
+
+          smtp_server = "smtp.gmail.com"
+          smtp_port = 587
+
+          with smtplib.SMTP(smtp_server, smtp_port) as server:
+              server.starttls()
+              server.login(os.environ["SMTP_EMAIL"], os.environ["SMTP_PASSWORD"])
+              server.send_message(msg)
+
+          print(f"Correu enviat correctament per al mes {mes_num} ({nom_mes}).")
+          EOF
