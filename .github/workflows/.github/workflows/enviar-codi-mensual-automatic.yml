@@ -1,0 +1,24 @@
+name: Enviar codi mensual automatic
+
+on:
+  schedule:
+    # PROVA PER A DEMÀ (22 de desembre de 2026) a les 08:00 UTC (= 09:00 hora local, UTC+1)
+    - cron: "0 8 22 12 *"
+  workflow_dispatch:
+
+jobs:
+  enviar-codi:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descarregar repositori
+        uses: actions/checkout@v4
+
+      # Aquí va el teu pas d'enviament automàtic del mes actual (sense demanar mes manualment)
+      # Exemple orientatiu si tens un script que llegeix el mes actual i el destinatari:
+      - name: Enviar codi del mes actual
+        env:
+          CODIS_JSON: ${{ secrets.CODIS_JSON }}
+          CORREU_DESTI: "mijmacsoj@gmail.com"
+        run: |
+          echo "Executant enviament automàtic cap a $CORREU_DESTI..."
+          # Substitueix aquesta línia per la comanda real del teu script (p.ex. python enviar.py o node enviar.js)
