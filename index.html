@@ -523,90 +523,233 @@
      * Tu pots editar lliurement aquest fitxer o desar els paquets en un JSON extern.
      */
     const MONTHS_META = [
-      {
-            "month": "Gener",
-            "icon": "🎒",
-            "clue": "Pas ferm, motxilla nova a l’esquena i entrenament per fer cames",
-            "codeHash": "9d61fe8c58ea530d9b43cf06fda519cffd38c3cad97960e140798b5e3307bedf",
-            "lockedPayload": "pcETQS7ZKJC2yP5cl9K0lNbONyoLTP14sy9iyywEFdv+hwIIKscowu2avXqQZXXRyMoobwRU/VLyMc4UeAkUmo2CCVwz1CrdrsT8O53DtZLKxio7DFezM6l8L/o5ABjUv4cGCD5XzSvphqhrnMinnN3BLm9NDz+RAG09mTMAUdv+rwYIDtQh0+WJ/HbZkyRxK5d6JAgYvH2zDGzLO00V37LDIUczzWSS/I2uOYnUqYfZ3XoiCkyleP8wbJV4ABjOtIwJW3rcbdHthB++mNLmkNXNej+mlb5/+j8t1ngZFMizjEdLO9ko3PjG/CWYhq6D3clnE0dQqWXjLzeWdxsY1r+NCF47my7T+Me4cIvDpYXX3TNgAV2pcP8wMtA8UEWK7NRedHiVOdP+j7ltxPrkrtrDOyEOZP8x4TlhhARPH9WxkwJGP8dt3OOauX+c1LSUyvN4cSNRqWnyfGnceCEQmoqCC0kz1HGd7db8206G+pCYxygqAwWBM/soeckrV16VroIVSymbKdvuifJ6mNLpktmALSoHF7t++iRRm3gZEMi5hhMVBpcS0OCJsnKlhOaD3cNnE0dWsn7jOWPcKk0f1ayGAU0oxyjA0MriX5DSvpCYyz8jRWi8Y/B8adw0TTfVt5tbBzuLY5Dx"
-      },
-      {
-            "month": "Febrer",
-            "icon": "✨",
-            "clue": "Un moment per desconnectar de la rutina i deixar-se portar per una història",
-            "codeHash": "60db90cd026cf475682db39b3cedf1f36386e0ce137f4c4fd0eb29651f3dc68a",
-            "lockedPayload": "5GPxIembgz//qjiI+ab0fgCzkx5NRBLUTS0SaGuwJHe/Y+Et7pSUdLX+c6T+6qszQ9KbEE0FU5BdYxApa7BqOr8l4Gj+noh4qOs6qrC+9GYT9tUEUUQSwE1hs750Eqs46i3kaOyCgz2p4zq9+ab2ZgizkRQfQkfDXC0YKX60dHvqL6Ul8oTGcuX/dOvzqffQybOQHx9EUdFKbAMnOqw="
-      },
-      {
-            "month": "Març",
-            "icon": "🥂",
-            "clue": "El teu mes especial, una vetllada màgica i un brindis per celebrar-ho junts",
-            "codeHash": "59c04f2d0b8ca3822498f27133564cf6cbf7e5f527b32e6cbe00b9ce3bcfd322",
-            "lockedPayload": "1yRoPTSHAuAUakGE0Z36KHk0/XLnyK+vdaww197o83eMdXMkIZlHpszK+qbQmu8oeTO8Q++E5+MypDzD1e66bthvczpi0UfgbS8PotyB+C5ig24R4kRLWnGuMMbT7qB/3m88NS2JR7dAagCo0JD8P39gnlDowqemfKk+2MK8sj7AZzw4LJ4K4kovQ6vbgLkoeDC4XevDuON54Czelu+8bs10PDEzmwKhRysP586f/CpqNK4fppqq43iyPNaLwPF22HJsJ3rESKRLPAa1y4O3LmQt8lypl/n1J/Vp7JS8p3/eYXkgfbdFnUwmAqnVr7tteSWxDNqEpax/sDze0+7zcMN0eTIlmRWnXBZB+f2S9ylnJbFY4c6/+TCMNpDb+blx3iZ4MWCHCLEOclP7kZKnbcn3/Q3nhqOxdaZk7JT0p2rcdSZ7b40CtEs4FreQkPYgJC3yB7KX+PconHuQwv2heclyIQhitAWuTyQIm5zT6yhnfYET6Mmks3WuPMKW8rxsyWB5JjKOFZ4MdCy33Zpa/ity/VCm4K61dbJln9ei/TzR"
-      },
-      {
-            "month": "Abril",
-            "icon": "🌹",
-            "clue": "Perfum de primavera, llibre o flors i un detall per caminar",
-            "codeHash": "bf4b79fc6adafe2ed477c24080d01143b31dbe1a75ff95c595b5bf341ee695cd",
-            "lockedPayload": "bUWO5kkDWD2/wJ7JXf5eNxOXe9bGp1VDEDgoCVsmvjFiDpXhH1UdPdePz/sc/ktjLIpo3oOlDA0SMCETWiayYXlHnupJDlFzpYbQ9U7xRjg9nSnYzvcdoJ98JFpNOvclcxOb41FPTW1GQN/uVfMKZzyKKdHO6BANUy5tFRgysjM2Aon/Uh1JMaed"
-      },
-      {
-            "month": "Maig",
-            "icon": "🏛️",
-            "clue": "Passejada per façanes amb història i bona taula al cor de la ciutat",
-            "codeHash": "cab0295d1da4e021b3bafbb7c615239a77e35152923b7c8999ca84266c7b48c8",
-            "lockedPayload": "bKStrJRO6UY6xtQDUnyI9085QuhYovzfHFbRhsDval83xLi3g0fgC26H1i8Be4DpTy8B5BXv/N8dW8qcxPojUXmk4+XCdOUXaZKXZkA/nOkOOEehU6T7005V15HR/CRXZPK45YECzgVyhZMqTnGIqw4tQrtGqPHdTkzKlNr/P1d7pqmgjALvAW6ShCMBdsnlQTMDrFyj+chOSNSQ0+8+TTmm5aTASv4BZtuqZElrnfddZwznQrrvlA1Zy5TW7z5Se+n3oJMN7wUvkJMoRX7E4kApUalRqOuVMhqYgdX8LVtju4Xnv0DgBW6NqmQBbYzrEwEBplqi6N8AXcrV2uE4W3Hjq7eFUNBGPqWXNUA/q+ZaMU8LhvG321AWmog="
-      },
-      {
-            "month": "Juny",
-            "icon": "🥽",
-            "clue": "Una escapada fora de la realitat per viatjar sense moure’ns de la ciutat",
-            "codeHash": "0345f399b35231c7d786f850ecf0061cc539ae8811863f7009944f4b0d5d1912",
-            "lockedPayload": "uUwmWXlqtIDno239X04wncit9YZ1JvcnDXV18cS6tUWjQnJVfmWw0rznLphCUHWCzhoyyH9v9GIDbXz1lq+uVrENMxIhJvPGuPAsyk5OIYbOAH/SNm3FaBZscfDX6bld4gM9RGImt8uz8G/ZB3w0ncILMYd4LrZ3AWo44t+8rlbiGzxRLWOp0rjxJnuPUDaGwE40hXsq5HQNbnm02em4VuIcN1Fhb6XDqaM50VVKII7NTjiGNi76cwU4fPHQoLJaoQeRgyEmose69ibcRh4xDSH3KIZ3b/RiA2189ZavrlaxDTMQbGSwzK6jK90HSjqdzw8vxjZz9ycMan3yi5X+W7YaIkM3Kf7EuPUqylJOe4zOA3KFOXinNVQpLavVuYNfowA2WWNhjtGy9j3bQgMwjM0HLZt5YvNpEH1q4Negsl6nACYWeHK8/a7sOspEW2iIxAM0hn9h8WgLf3TxkLyoXp0DN1Rkc7yfsvEo2UlXNrODTimJZCjzc1lEOsvUpb1dqTJwEH9jvZ+BoSHXSE4wgcQcfYZ5PfNhAWpq8cSV/g2HDT5ZfXW+gp/iPdtCUjqBwE48yFAq4GIWJDf1iOf+Tg=="
-      },
-      {
-            "month": "Juliol",
-            "icon": "🌙",
-            "clue": "Una nit d’estiu sota el cel obert, bon sopar i mirades cap amunt",
-            "codeHash": "cf92c8da281aa893a9d6be3e677f77c8643b26bcb9e601f2dafb14361d6cfeb8",
-            "lockedPayload": "EEiAFJMnp+O/0hTKmqzH5J4KnUppmR+JA4te4KYVuhGJ6m0YlD+nrfbSV7mZPiYP8QHOQHmcG48amFSpI8f4BwpI2F3FL6ey5oBf6YG1yficWZ0HWIUKmgfKXKkBx/YBSw6RXaQkrq32l0T2mb2KtsgKzkx/i1qcAINc7QSG81UECIcYlT2jouwxhbmRucq23QbRBWWFGY8AmFOpBMv4VQ4G1AmCJ6ey5p1G8NW4w7bSgT28RIgJngecXP0K1PNVLQuWD4Zl4v3k0l7rkLqbypwLyVF7mUDUWp1K/kvV7hAZBJURjirsouqfGfqU89X5zgLPViaLF5lYj079F8P2GQ4Z2hWTJq6dp9JC+Ie7w+KDP596aYYblR62H6kXw/ZIN0iaEog7p6/ggBb3mq7D8NsRz0B5tljFJoVN6BeG+xgJSrEOkzmnremXRbndk8Tl2xHLRH+FCJJVrFzrF8ezSUQLylPFNg=="
-      },
-      {
-            "month": "Agost",
-            "icon": "🧭",
-            "clue": "Etapa gran i camí compartit fins a arribar a meta",
-            "codeHash": "b04eb60c1f20c8aa766f1a8b4e1444285fa23905841a47a75cfae3e1ab44ef86",
-            "lockedPayload": "pn3KJFGHuUxF5UG+Vj9gih+wo+Vifptm7Yxsxa/CQVmvLdcsBQlc/V+WApNDO8JAUP3k6RE9kXf3jnnD/557V7N9hG0HuLUdX6AXnEc30Adcu6u1UG2Be+CIeIr/j34Ynj7TjojLuAtflgKTQzvCQFD07vQG/XWBtt8rzm1qi1m6MM05DMu9Ax3lAJhbN8FVXrevBoI/kGH0iGjD7oYyXbN/3z9Xgr4PDeUC3WQzzVNWtaGqHz2I"
-      },
-      {
-            "month": "Setembre",
-            "icon": "🌿",
-            "clue": "Un cap de setmana per desconnectar entre el blau, les passes i el descans",
-            "codeHash": "1399ee0ee8f46623835ad9af32436e51de5df2d18a4536a5f1a023f9d0427176",
-            "lockedPayload": "oQhskc6UUAu+CM0NPZg/TnjWqPy/guSSwzhmLNce7yC+yJhh0pdBTOgKw25+kZmQO8CkrLmE5ZiAIi8u/AT4YapLfJmanNepHV2Bbj+UjMM81+2vqJnnl8x5L3zcBbtmv1g4jdTYQVvlRc8qOdWfgjVxYPypiKqEzXZrbZlf62+uWX2KmpkVReUIrCEvgZ3DGsCsqqzN5dbDOGNtmTT0c65LOLzbjUdI4EnGYnyGk5M5wO217YnvhcF5YX/YBbt1tEs4ltOMFU1mqHYmM4GZj3aQsA=="
-      },
-      {
-            "month": "Octubre",
-            "icon": "🍂",
-            "clue": "Colors de tardor, ombra d’arbres i una pausa a la muntanya o al bosc",
-            "codeHash": "accc62f9d36d5e4af694021212cddc6833c60fcb35b6deadb3957bc5b07391ba",
-            "lockedPayload": "5Wn5l0axSgzrkFm0BDm3LraWKRKpY/Ny+UHBuwc9+Z/qKuOHU/1LS/HEGpUPJLFl/tcrF6Aw8m/jUpW9SD6uy75pzp9ftEFPtdFbhAI5oDK+lntToSaxaetQhbtVcKSS8Satm179f0+j01uDictaCL40oQGhLP18qk3BuMXQFbTsJuSKU/1LS/HcGsc/Oaopu4NoB+xj4Xj4Aoa1UjTlg74v6N5eP6+3sNkJgksnry6nhWxTrGP3ePgClLpGcPyQ6zjs3kK4Qw6y0RYkxmXhOg=="
-      },
-      {
-            "month": "Novembre",
-            "icon": "♨️",
-            "clue": "Aigua tèbia, calma i recolliment per deixar enrere el fred",
-            "codeHash": "7b0a07bb504e44f0095bcd1a0c5e4acf86cf2911f5350d37ff2d83358043b039",
-            "lockedPayload": "VxYxqMKwZH/UShD3D6MhE7Z2VJGT6w4j1zN8+jbsMX5PQSy1lqhkL4MLXoZG8HAeELYXhxgb4znIPH6vNq0MbV5QJOHZ/Gw8mqmfhA61chkctxeAGB+3JMIgMfR6rzEsTV0itNf8YjyCD1zQC/AiHwflEJACCPg+yTc/4Xf9eGUMVySzxLlmPJxKQs0GtSFaFKcVmwJL8zWHPr4Vj+cxeklGK++W4GB9hhhXwleMcBIBsQSGS0S4J9AlcuFz/TVpX1kqr8K+czSBRFHLB/8OWFWxFYcWDuNt+3AD93ruNmdwFmWz07A8AcwEXcsatTwfB+UamgMO8TXVIDnnSq1mWElGKKTF/EwygB5Q1gMT4UZapErVs9y3bMZyNOdz6WVQDlwxtcavO3LBC0PRC6Q9FBymWYYBCrkzyD9zyTSvLG1eUyC1i4AjAowGU8oBjHBaB6AYyC1J+T/IIjn7c/14YkNGIKfTrnM4nDYQmiuhJxsBqhqcEle4MZlyniI2szksREYgp4uAIzWaHkLXUP99DQKyWpQAHuI9iTcvunPhLH5NUCSymLR1MII2EIQesSAdELFJqVM09TzGPDfJNK8qaUAJGePYs24tiwRX1kq+PQgQoxGHAw7lDIVsHeRj+jUsf0Qk/Zm9P30s3RKYC/A6CBCjSalTA+Mk1yFmujn4L3sCVySs1K5oMZ0aU9YB/jEVGOoXlF4c8jzLMDn8eOh3UA4UMaDEu2Qp0zYQ+wi8MxQemVbVAw77bftwMvp5/z1iSUZlr9muZDuLGEDBGIxwRCKgGJkTDv4+wHIP5XevG21BVjeo2q8hDY8YWZhFsWxUV7g="
-      },
-      {
-            "month": "Desembre",
-            "icon": "☕",
-            "clue": "Llums de festa, parades d’un poble català i tassa ben calenta",
-            "codeHash": "7b926129359191a6ddf5120cce24845fab34aa9d9b985ff8d608f8a82985965c",
-            "lockedPayload": "yfI914sgzLhPjf/VhocLL6o0B53t5uzYgC6sNy0aZ+/TpCiemyna/BDZvLHD1UhrqyJEoeXy+d3PKa51YltY4sGjLNeYbNn/B42o/Y7VDGa8MAe36aLD1cQm4G8jFGqj3rw804xswLoFzK/yi5AZL6o0B7Xp8fnVjGf+Ki8YfOLcpGnSnmzd+wfJvLOOmAgvtj5EvODj+dWAI+k8JBx84pzyNA=="
-      }
+      allow pasting
+(async () => {
+  const CODIS = [
+    "647475858596", // 0: Gener
+    "783598789754", // 1: Febrer
+    "647475833333", // 2: Març
+    "647475858545", // 3: Abril
+    "647475858234", // 4: Maig
+    "647475852233", // 5: Juny
+    "647475858000", // 6: Juliol
+    "647475851111", // 7: Agost
+    "647475858225", // 8: Setembre
+    "647475852278", // 9: Octubre
+    "647475858588", // 10: Novembre
+    "918273645501", // 11: Desembre
+  ];
+
+  const PLANS = [
+    {
+      month: "Gener", icon: "🎒",
+      clue: "Pas ferm, motxilla nova a l’esquena i entrenament per fer cames",
+      title: "Entrenament i sortida de preparació per al Camí de Santiago",
+      description: "Caminada d'entrenament (7–10 km a La Talaia o 5–8 km al Parc del Foix) per provar motxilla, mitjons i calçat amb pícnic o termo calent. Fitxa de La Talaia · Fitxa del Parc del Foix."
+    },
+    {
+      month: "Febrer", icon: "✨",
+      clue: "Un moment per desconnectar de la rutina i deixar-se portar per una història",
+      title: "Cinema fora de casa",
+      description: "Anar a una sala de cinema a veure una pel·lícula que li vingui de gust i fer un mos o un cafè en acabar."
+    },
+    {
+      month: "Març", icon: "🥂",
+      clue: "El teu mes especial, una vetllada màgica i un brindis per celebrar-ho junts",
+      title: "Concert Candlelight i sopar d’aniversari",
+      description: "Celebració d'aniversari amb un concert Candlelight a la llum de les espelmes i un sopar especial plegats. Candlelight: Lo mejor de los 80 · Opció 2 a Fever."
+    },
+    {
+      month: "Abril", icon: "🌹",
+      clue: "Perfum de primavera, llibre o flors i un detall per caminar",
+      title: "Sant Jordi",
+      description: "Rosa natural, un llibre o detall floral/de jardí i un detall pràctic per caminar o fer esport."
+    },
+    {
+      month: "Maig", icon: "🏛️",
+      clue: "Passejada per façanes amb història i bona taula al cor de la ciutat",
+      title: "Escapada modernista a Barcelona i dinar",
+      description: "Visita a un edifici modernista a Barcelona, passeig tranquil pel centre i bon dinar plegats. Casa Batlló."
+    },
+    {
+      month: "Juny", icon: "🥽",
+      clue: "Una escapada fora de la realitat per viatjar sense moure’ns de la ciutat",
+      title: "Experiència immersiva, escapada en moto i beguda fresca",
+      description: "Sortida en moto fins a Barcelona per viure una experiència immersiva o de realitat virtual en alta definició, seguida d'una beguda fresca abans de tornar. Eclipso Barcelona a Fever."
+    },
+    {
+      month: "Juliol", icon: "🌙",
+      clue: "Una nit d’estiu sota el cel obert, bon sopar i mirades cap amunt",
+      title: "Sopar i observació d’estels a l’Observatori Fabra",
+      description: "Sopar a dalt de Collserola, visita guiada i observació del cel nocturn amb el telescopi de l'Observatori Fabra. Sopar amb Estrelles (Observatori Fabra)."
+    },
+    {
+      month: "Agost", icon: "🧭",
+      clue: "Etapa gran i camí compartit fins a arribar a meta",
+      title: "Camí de Santiago (Sarria – Santiago)",
+      description: "Sis etapes compartides pel Camí de Santiago (17–22 d'agost) amb celebració especial en arribar a Santiago."
+    },
+    {
+      month: "Setembre", icon: "🌿",
+      clue: "Un cap de setmana per desconnectar entre el blau, les passes i el descans",
+      title: "Camí de ronda i nit d’hotel",
+      description: "Escapada d'un cap de setmana per fer un tram de camí de ronda (potser a la Costa Brava o a la Costa Daurada), sopar i descansar una nit d'hotel."
+    },
+    {
+      month: "Octubre", icon: "🍂",
+      clue: "Colors de tardor, ombra d’arbres i una pausa a la muntanya o al bosc",
+      title: "Sortida al bosc o muntanya de tardor",
+      description: "Caminada circular de tardor (com el Parc d'Olèrdola o l'Ermita de la Trinitat) per gaudir de l'aire lliure i fer una pausa pel camí."
+    },
+    {
+      month: "Novembre", icon: "♨️",
+      clue: "Aigua tèbia, calma i recolliment per deixar enrere el fred",
+      title: "Sessió d’spa o circuit termal",
+      description: "Tarda o matí de circuit termal i aigua calenta per desconnectar i carregar piles abans de l'hivern. Termes Montbrió · Aquatonic · Aquum Spa · Wellbeing Spa Cambrils Park."
+    },
+    {
+      month: "Desembre", icon: "☕",
+      clue: "Llums de festa, parades d’un poble català i tassa ben calenta",
+      title: "Fira de Nadal i xocolata desfeta",
+      description: "Passeig per una fira de Nadal amb llums i parades de festa, rematant la tarda amb xocolata desfeta."
+    }
+  ];
+
+  const enc = new TextEncoder();
+  const sha256Bytes = async (str) => new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(str)));
+  const sha256Hex = async (str) => Array.from(await sha256Bytes(str)).map(b => b.toString(16).padStart(2, "0")).join("");
+
+  const monthsMeta = [];
+  const codisJson = {};
+
+  for (let i = 0; i < PLANS.length; i++) {
+    const code = CODIS[i].trim().toUpperCase();
+    const codeHash = await sha256Hex(`ANY_CITES_2027:${i}:${code}`);
+    const keyBytes = await sha256Bytes(`KEY_ANY_CITES_2027:${i}:${code}`);
+    const plainBytes = enc.encode(JSON.stringify({ title: PLANS[i].title, description: PLANS[i].description }));
+    const cipherBytes = plainBytes.map((b, idx) => b ^ keyBytes[idx % keyBytes.length]);
+    let bin = "";
+    cipherBytes.forEach(b => bin += String.fromCharCode(b));
+
+    monthsMeta.push({
+      month: PLANS[i].month,
+      icon: PLANS[i].icon,
+      clue: PLANS[i].clue,
+      codeHash,
+      lockedPayload: btoa(bin)
+    });
+    codisJson[String(i + 1)] = code;
+  }
+
+  console.log("--- MONTHS_META (per a index.html) ---");
+  console.log(JSON.stringify(monthsMeta, null, 2));
+  console.log("--- CODIS_JSON (per al secret de GitHub) ---");
+  console.log(JSON.stringify(codisJson, null, 2));
+})();
+VM90:118 --- MONTHS_META (per a index.html) ---
+VM90:119 [
+  {
+    "month": "Gener",
+    "icon": "🎒",
+    "clue": "Pas ferm, motxilla nova a l’esquena i entrenament per fer cames",
+    "codeHash": "f02eb95398ab6f4a6950faece85781db607515f3ec5e397c053a3577f4a8c480",
+    "lockedPayload": "NizP5IEKuWhq0znxrJIRerMLJLZd3z/z9i47KVVRPCgpa5v9hwOsKyKQH/YbU1RktxRhuUXfFbLoguR9WFB9Wyxgz+SUAbNofNMY+quDBn2iEii3R91s8cYgJDRSVDlpbWqc6JsSri8+kBH6tpRUPOWEwUsYz3a46GEofXBUfVwsYtrklEazamUT/AzgwB958gct+HmeJLClJSwxHHMyYTUnm/2QFPw6Ip4K/qrAGXumHii0RZ568+goPTdTWy4oJC7Y7Jmleysk0R3yusAE138FL7FK3znz8SQ7MFMVPmkha9X520aaIySJHb+8hVRYs0YVuUWeP7Klg/59elwpcCwu3+iZRowrIpJc+72MVFK9Dzn2C4I="
+  },
+  {
+    "month": "Febrer",
+    "icon": "✨",
+    "clue": "Un moment per desconnectar de la rutina i deixar-se portar per una història",
+    "codeHash": "8ac406a1cf29db47515c7ee393f906453a02fcde9c7f5558fbe725b397f831e8",
+    "lockedPayload": "LSTZVWszQLnNkBIj5RLi8V+thManckOM0+v9scz3FIYyY95fbTZV757dP2ixVc7+HrnL1eYnSYjT+/2uzPVcwXZlxFJ6MkS7lpInL/4F6rAKpYqUtjdLK0TkX2/OoFTFdnfYWT8zTLuB2z8t/h6v9BrrjMG1JgeA0+75sI2gVoQ7ad4ccH9Q9dfRMCxI36/1EeuK16cwRpvdquE="
+  },
+  {
+    "month": "Març",
+    "icon": "🥂",
+    "clue": "El teu mes especial, una vetllada màgica i un brindis per celebrar-ho junts",
+    "codeHash": "e3333f9f1c12785b3c2f5f926af77164181ad31fd1e21feb5506489eda285754",
+    "lockedPayload": "L0kdSRNj9t3Ch7Ck8F5z70b3dpMMJ4pjFhPSm0cNuUUnBBlBFS/3HXg8kqX3S3PvQbZHm0BvxGIfCdaBWl2kDDsFSxpFTPaTnceBqv1U1S4SsxKTDCqQYwgJ1IFaDbEINkscTkds/JGbwIG/vn5381a7UJ4LJI5yWhuVn1INvAkhBklEAi//mouFlrjuWHrwV6QVm0I2iCYJFcWSQQ21FiQOCkkGY7OPlMCUqupOOL1xtluWDiaKbx0SwckTYb9FOQ4DTxUv95rYyZy4vgUmvfBgFb0SII/FyVqH01INlgAiDhsORXI="
+  },
+  {
+    "month": "Abril",
+    "icon": "🌹",
+    "clue": "Perfum de primavera, llibre o flors i un detall per caminar",
+    "codeHash": "de088240c166440a8dcd2ce235c08952d9a8fe9b103fdcdcce8a32b17dabfee8",
+    "lockedPayload": "aaiKkkwsZElz23dc/7qHa1g5ZltZULpDDz/knWAu+uR95NzBGhJuGCjZSlzlu9VAW2ciRxVc9EsDLvWKKTGu6Xf+n5dUYGcHJotFUb6qwgFdKnBWuNG4Tko56c9tO/rsfubei0qDoQg9kEcd4avVAVQqb1sVHeoHBWzhint+6/5i5YyPFmJ8"
+  },
+  {
+    "month": "Maig",
+    "icon": "🏛️",
+    "clue": "Passejada per façanes amb història i bona taula al cor de la ciutat",
+    "codeHash": "b4df42f5efdf10166b115fadf5defbcf7021db6af248751cb8d11ea927c40159",
+    "lockedPayload": "ycubB/vYN1b5PvQhGOf+DAM33cDREKE9/2+qbFzRHerwiJ0N6tg9GqI82HIf7+AMFXTRj9oRtyzjb6lsVJ4S6IjLuQf83SYV432RJxWm6wkOMJTO11SpIPVjq3ZUggirkojPLO7GMRGvc98zV6b+DBQlmMTZVLA98GiobVSdXLrXhc8N6tomBqY82HIZ6eBNAz+TzMxUtCP0YbhsTt9cidOajk7N1SYYr98CfFn7"
+  },
+  {
+    "month": "Juny",
+    "icon": "🥽",
+    "clue": "Una escapada fora de la realitat per viatjar sense moure’ns de la ciutat",
+    "codeHash": "2a4c61f71e17a903fa1974d5d17a12642a4c4985f19ed8c9c9956e2aee895909",
+    "lockedPayload": "m4XTJb0Od/27INtv/xov9+s23BlrdMy5ackaOzSHsC3Mh8I/qgNivuVjvnLhXzDxXPGSEyJ3ibdxwB5pIZyjP4PGhWDrBnes4nD3Z/sWMvAKpJApbWeYuWDFXywpzqsjlMiHKqAMYf/gItx2/Rw48kfw01pycJ7wcs0KOyLOsyKBh8I0uQdgtkKq8HTmHn33RfPXCHF8mrEky18tIs60KYHLzjioFjKp6HDqYu4TfftGvtMWdnTMtGHCFicuja+PU4uHP6wFZ7blY75zqAoz/wj81x13cY3wYtYaOiSP5i2Cxsk/6QZ3//Vt7HnuDXO+bf3eE3Jmg/BGxQ0qIoKpIoGHxmyPB2S68yy8ag=="
+  },
+  {
+    "month": "Juliol",
+    "icon": "🌙",
+    "clue": "Una nit d’estiu sota el cel obert, bon sopar i mirades cap amunt",
+    "codeHash": "8d42967e2ef7f741ae8eeeafc0551678cf609cac6364fde9645543545395cf92",
+    "lockedPayload": "u6eLr2DZiw4Vs3VxTs7N59vDJvbLdqZT9HYMeuU1bDpAHJq1YNCCXw/wBnLcLyaI0JAs5s5yoErnfEX/N3d6ueKp3aJxxo1eRuFSd1HBnf2QsCbk2WH0RLVxBNUiNWy94MaQqnjGi15A/UcyHtnWtNuXKLTfZr1E8XRF0HZ6aqul94mnd9wtnw/1Q3IezNqrko0m98xmpku1dAjbdnBk+LTgk6Nn1oFcRrFCex7DmIjQkCzmznKgSud8Rf83d3q57qWsqWTUnAxO/EQ+e9zLtdePJfHLM/xq92YAyyB0fLey7N+AddecTQa/BGM="
+  },
+  {
+    "month": "Agost",
+    "icon": "🧭",
+    "clue": "Etapa gran i camí compartit fins a arribar a meta",
+    "codeHash": "223cb8d09ffdf2bb59557df26535635895c7ef6e75a8f8489cf64305c62908e6",
+    "lockedPayload": "c1U5OAWXKYtptKbc5qknTUZqnc1r/xdUoofAJcqa1pF6Hixxk3vfiQD3i8niC+0CCy2RvG70EF6xid9xi6bZwTJVHjgC2yndMuaAzqsJ5QBSbs/qY/UGTuOQymnCitaOy9ptNRTbH8g94ozc7AWqRRM4Xx6Zo1Edp8fOYo26w8ooFiAzUZgpxTb0l9zoA0neAmrO7m/yClyvwMprwqjFkWEVLCNRmmz6MviR1OoN5UMAcg=="
+  },
+  {
+    "month": "Setembre",
+    "icon": "🌿",
+    "clue": "Un cap de setmana per desconnectar entre el blau, les passes i el descans",
+    "codeHash": "c3472869aadf235774612c0b3a5c9ac3607af865098a39abe06943e467a7ff19",
+    "lockedPayload": "T/6GuqzFhXaOpo8xhHGRwruYgdoBuqf3+hTQmWxHSU3WXGu7t92FOJao7jSMwV+Qto3VwQG64az4OIOUZEMITVX8lvStx8A31fTsNIyST4erkMDGD/Sz86hdlpJ3ExxHFKiAsrWJhDGU5609Kh8chrrd08cAsKK28g2fg3ZWGwlV/J6y+OqPJ8Dl7BKb00qD/5KByU64oraZEoODZBMtSEGuk7e5gMx0x+u8MZuSVcK7mNLLD7qw96hdhZlkEwdAQPyW9LDGlDHYqu4t"
+  },
+  {
+    "month": "Octubre",
+    "icon": "🍂",
+    "clue": "Colors de tardor, ombra d’arbres i una pausa a la muntanya o al bosc",
+    "codeHash": "301c1a288ba440e0fa2f79e7330acf04add172140aa57ef0ef98189459ecfc77",
+    "lockedPayload": "m6K7AlO/w/N0GtIKwGYQEAkJz/UsZunEbFvXU/iKd9aB7rYKB7fD8TpZ8wHdYFtYSk3L6m9278d7Etcdt8U74YHtpgVGt8fxLVHzBsd+GAZITcu5eGX002AJmFv2kHSChezvO0ahxfEqH84JcboLEAdFz7ljJOqQSgnVGuGeOcaFoKMKB4fUuCBR9QTGO1kEDVuO/m1x4t59W9wWtZM+w4nyqktLv8+kPF2hDJJ0HAZIXMD4LHTnwnwamAPwkznBge0Mxgnx2w=="
+  },
+  {
+    "month": "Novembre",
+    "icon": "♨️",
+    "clue": "Aigua tèbia, calma i recolliment per deixar enrere el fred",
+    "codeHash": "79bf9bf2a7e80c4308e55e3460fee3c576f279d239916c81b3630574938b3260",
+    "lockedPayload": "yeb0PmyL/V/m+7lAgvXgv0CT+4Io3LAa5rUd0KBEsvLHrfR3bILqEL21yAnT4uwPkMH2ENwsrASlr1Ckol+k8JKroDp5k1vQ/L2PBZLv+x+G2utA3CCxB+b5UpnjTKn2x6WgNHmL/ROouMpVlPSpGJbA/A/GK6YJ8/QA0KoNo/DAtuUweZW4DbW1j1bR5+sdncC/BM1lr03v/ASVsUPuseah8jp9lLgws7eeR4PvSs/TcShA6TS2C/P6HJmgDQImkoXxIm2KuC6suMrnRqbeGZ/f/QXBK6RK1OUT0IBMrfPArewkOLf5D7f3yFg="
+  },
+  {
+    "month": "Desembre",
+    "icon": "☕",
+    "clue": "Llums de festa, parades d’un poble català i tassa ben calenta",
+    "codeHash": "cafd83c9213712bb04ce67f513995f680513e124097bb0cc0f4982c018193325",
+    "lockedPayload": "kEuNYgJdbuCrNIa4i4omKhV0apyuLOeuoO7zalcpgaSfCNlvE0Jtp+V34v3bj2M9EyZNjb4k5ODr9KlVVTWeoIIO2XsTQyu3/3fgt5CZZ24UMQSzqynq4umv5mcUKoGwhhrZYlZBarDwcqWi2Y9jbhYxV4mrYav8rKPqcVUomeWHCNl/F0Nvo7F3rbPZk2ktHzhFiatt7+u6qO5xVWjPuA=="
+  }
+]
+VM90:120 --- CODIS_JSON (per al secret de GitHub) ---
+VM90:121 {
+  "1": "647475858596",
+  "2": "783598789754",
+  "3": "647475833333",
+  "4": "647475858545",
+  "5": "647475858234",
+  "6": "647475852233",
+  "7": "647475858000",
+  "8": "647475851111",
+  "9": "647475858225",
+  "10": "647475852278",
+  "11": "647475858588",
+  "12": "918273645501"
+}
+Promise {<fulfilled>: undefined}[[Prototype]]: Promisecatch: ƒ catch()constructor: ƒ Promise()finally: ƒ finally()then: ƒ then()Symbol(Symbol.toStringTag): "Promise"[[Prototype]]: Object[[PromiseState]]: "fulfilled"[[PromiseResult]]: undefined
+
 ];
 
     const STORAGE_UNLOCKED_KEY = 'any_de_cites_unlocked_codes_2027';
