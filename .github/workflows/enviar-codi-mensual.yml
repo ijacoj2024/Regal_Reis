@@ -2,8 +2,8 @@ name: Enviar codi mensual de cites
 
 on:
   schedule:
-    # S'executa el dia 1 de cada mes a les 08:00 UTC (09:00 hora peninsular d'hivern / 10:00 d'estiu)
-    - cron: "0 8 1 * *"
+    # PROVA PER AVUI (22 de desembre de 2026) a les 11:17 UTC (= 12:17 hora local, UTC+1)
+    - cron: "17 11 22 12 *"
   workflow_dispatch:
     inputs:
       mes_prova:
