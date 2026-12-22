@@ -1,15 +1,10 @@
-name: Enviar codi mensual de cites
+name: Enviar codi mensual automatic
 
 on:
   schedule:
-    # PROVA PER AVUI (22 de desembre de 2026) a les 11:17 UTC (= 12:17 hora local, UTC+1)
-    - cron: "17 11 22 12 *"
+    # PROVA PER A DEMÀ (22 de desembre de 2026) a les 08:00 UTC (= 09:00 hora local, UTC+1)
+    - cron: "0 8 22 12 *"
   workflow_dispatch:
-    inputs:
-      mes_prova:
-        description: "Número de mes per provar (1-12). Deixa-ho buit per fer servir el mes actual."
-        required: false
-        default: ""
 
 jobs:
   enviar-codi:
@@ -19,9 +14,9 @@ jobs:
         env:
           SMTP_EMAIL: ${{ secrets.SMTP_EMAIL }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          DESTINATARI_EMAIL: ${{ secrets.DESTINATARI_EMAIL }}
+          DESTINATARI_EMAIL: "mijmacsoj@gmail.com"
           CODIS_JSON: ${{ secrets.CODIS_JSON }}
-          MES_PROVA: ${{ inputs.mes_prova }}
+          MES_PROVA: ""
         run: |
           python3 - << 'EOF'
           import datetime
