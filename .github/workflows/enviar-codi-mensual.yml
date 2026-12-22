@@ -2,8 +2,8 @@ name: Enviar codi mensual automatic
 
 on:
   schedule:
-    # PROVA PER A DEMÀ (22 de desembre de 2026) a les 08:00 UTC (= 09:00 hora local, UTC+1)
-    - cron: "0 8 22 12 *"
+    # PROVA PER AVUI (22 de desembre de 2026) a les 16:15 UTC (= 17:15 hora local, UTC+1)
+    - cron: "15 16 22 12 *"
   workflow_dispatch:
 
 jobs:
