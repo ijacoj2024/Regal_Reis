@@ -14,7 +14,7 @@ jobs:
         env:
           SMTP_EMAIL: ${{ secrets.SMTP_EMAIL }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          DESTINATARI_EMAIL: "mijmacsoj@gmail.com"
+          DESTINATARI_EMAIL: "clcruellsj@gmail.com"
           CODIS_JSON: ${{ secrets.CODIS_JSON }}
           MES_PROVA: ""
         run: |
