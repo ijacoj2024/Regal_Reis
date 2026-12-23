@@ -2,8 +2,8 @@ name: Enviar codi mensual automatic
 
 on:
   schedule:
-    # PROVA PER AVUI (22 de desembre de 2026) a les 16:15 UTC (= 17:15 hora local, UTC+1)
-    - cron: "55 19 22 12 *"
+    # Dia 1 de cada mes a les 08:00 UTC (09:00 hivern / 10:00 estiu a Catalunya)
+    - cron: "0 8 1 * *"
   workflow_dispatch:
 
 jobs:
@@ -14,7 +14,7 @@ jobs:
         env:
           SMTP_EMAIL: ${{ secrets.SMTP_EMAIL }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          DESTINATARI_EMAIL: "clcruellsj@gmail.com"
+          DESTINATARI_EMAIL: "clcruells@gmail.com"
           CODIS_JSON: ${{ secrets.CODIS_JSON }}
           MES_PROVA: ""
         run: |
