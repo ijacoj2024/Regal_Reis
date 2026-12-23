@@ -402,6 +402,23 @@
       color: var(--crimson);
     }
 
+    .special-note {
+      margin-top: 6px;
+      background-color: #fff8eb;
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      color: var(--ink-main);
+    }
+
+    .special-note a {
+      color: var(--crimson);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     .card-footer {
       display: flex;
       align-items: center;
@@ -525,6 +542,15 @@
   </footer>
 
   <script>
+    const CARNIVAL_MASK_SVG =
+      '<svg width="28" height="18" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<path d="M4 12C12 8 22 10 32 14C42 10 52 8 60 12C62 20 58 30 48 31C39 32 35 25 32 25C29 25 25 32 16 31C6 30 2 20 4 12Z" fill="#9b292b" stroke="#5c141d" stroke-width="2.5" stroke-linejoin="round"/>' +
+        '<ellipse cx="20" cy="20" rx="6.5" ry="4.5" fill="#faf6ef" stroke="#5c141d" stroke-width="2"/>' +
+        '<ellipse cx="44" cy="20" rx="6.5" ry="4.5" fill="#faf6ef" stroke="#5c141d" stroke-width="2"/>' +
+        '<path d="M26.5 19.5C29 18 35 18 37.5 19.5" stroke="#b48228" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M4 12L1 8M60 12L63 8" stroke="#b48228" stroke-width="2.5" stroke-linecap="round"/>' +
+      '</svg>';
+
     const MONTHS_META = [
       {
         "month": "Gener",
@@ -535,8 +561,8 @@
       },
       {
         "month": "Febrer",
-        "icon": "✨",
-        "clue": "Un moment per desconnectar de la rutina i deixar-se portar per una història",
+        "icon": CARNIVAL_MASK_SVG,
+        "clue": "Carnavalenc, una mica trampos i ideal per trencar la rutina amb una història diferent.",
         "codeHash": "8ac406a1cf29db47515c7ee393f906453a02fcde9c7f5558fbe725b397f831e8",
         "lockedPayload": "LSTZVWszQLnNkBIj5RLi8V+thManckOM0+v9scz3FIYyY95fbTZV757dP2ixVc7+HrnL1eYnSYjT+/2uzPVcwXZlxFJ6MkS7lpInL/4F6rAKpYqUtjdLK0TkX2/OoFTFdnfYWT8zTLuB2z8t/h6v9BrrjMG1JgeA0+75sI2gVoQ7ad4ccH9Q9dfRMCxI36/1EeuK16cwRpvdquE="
       },
@@ -550,7 +576,7 @@
       {
         "month": "Abril",
         "icon": "🌹",
-        "clue": "Perfum de primavera, llibre o flors i un detall per caminar",
+        "clue": "Perfum de primavera i una passejada entre llibres i flors",
         "codeHash": "de088240c166440a8dcd2ce235c08952d9a8fe9b103fdcdcce8a32b17dabfee8",
         "lockedPayload": "aaiKkkwsZElz23dc/7qHa1g5ZltZULpDDz/knWAu+uR95NzBGhJuGCjZSlzlu9VAW2ciRxVc9EsDLvWKKTGu6Xf+n5dUYGcHJotFUb6qwgFdKnBWuNG4Tko56c9tO/rsfubei0qDoQg9kEcd4avVAVQqb1sVHeoHBWzhint+6/5i5YyPFmJ8"
       },
@@ -571,7 +597,7 @@
       {
         "month": "Juliol",
         "icon": "🌙",
-        "clue": "Una nit d’estiu sota el cel obert, bon sopar i mirades cap amunt",
+        "clue": "Una nit d’estiu sota el cel obert, bon sopar i la mirada perduda",
         "codeHash": "8d42967e2ef7f741ae8eeeafc0551678cf609cac6364fde9645543545395cf92",
         "lockedPayload": "u6eLr2DZiw4Vs3VxTs7N59vDJvbLdqZT9HYMeuU1bDpAHJq1YNCCXw/wBnLcLyaI0JAs5s5yoErnfEX/N3d6ueKp3aJxxo1eRuFSd1HBnf2QsCbk2WH0RLVxBNUiNWy94MaQqnjGi15A/UcyHtnWtNuXKLTfZr1E8XRF0HZ6aqul94mnd9wtnw/1Q3IezNqrko0m98xmpku1dAjbdnBk+LTgk6Nn1oFcRrFCex7DmIjQkCzmznKgSud8Rf83d3q57qXDpzTdnElJrHo8VtvLt8HZZrvPZKML5mEAyzh0ZLGhq5ypeZqNTQDiSW5f3czq044rud1goFfweQncJTtgrK3po+Q0wY9eSPRSI2KN4KXegif/5DH0V/B5WOV0e2e3sOCRo2bpzBJ8/lZ/TI/eqtDDDOfMYbFJ+XAWmX5aaqul94mnYNqcRQ/XR3xMzpb7nYJ3uppu"
       },
@@ -585,7 +611,7 @@
       {
         "month": "Setembre",
         "icon": "🌿",
-        "clue": "Un cap de setmana per desconnectar entre el blau, les passes i el descans",
+        "clue": "Un respir per desconnectar entre el blau, les passes i el descans",
         "codeHash": "c3472869aadf235774612c0b3a5c9ac3607af865098a39abe06943e467a7ff19",
         "lockedPayload": "T/6GuqzFhXaOpo8xhHGRwruYgdoBuqf3+hTQmWxHSU3WXGu7t92FOJao7jSMwV+Qto3VwQG64az4OIOUZEMITVX8lvStx8A31fTsNIyST4erkMDGD/Sz86hdlpJ3ExxHFKiAsrWJhDGU5609Kh8chrrd08cAsKK28g2fg3ZWGwlV/J6y+OqPJ8Dl7BKb00qD/5KByU64oraZEoODZBMtSEGuk7e5gMx0x+u8MZuSVcK7mNLLD7qw96hdhZlkEwdAQPyW9LDGlDHYqu4t"
       },
@@ -606,7 +632,7 @@
       {
         "month": "Desembre",
         "icon": "☕",
-        "clue": "Llums de festa, parades d’un poble català i tassa ben calenta",
+        "clue": "Llums d’hivern, un poble per descobrir i una pausa ben calenta",
         "codeHash": "cafd83c9213712bb04ce67f513995f680513e124097bb0cc0f4982c018193325",
         "lockedPayload": "kEuNYgJdbuCrNIa4i4omKhV0apyuLOeuoO7zalcpgaSfCNlvE0Jtp+V34v3bj2M9EyZNjb4k5ODr9KlVVTWeoIIO2XsTQyu3/3fgt5CZZ24UMQSzqynq4umv5mcUKoGwhhrZYlZBarDwcqWi2Y9jbhYxV4mrYav8rKPqcVUomeWHCNl/F0Nvo7F3rbPZk2ktHzhFiatt7+u6qO5xVWjPuA=="
       }
@@ -833,6 +859,13 @@
             '</form>' +
             (errMsg ? '<p class="error-msg">' + errMsg + '</p>' : '');
         } else {
+          const febrerExtra = (idx === 1)
+            ? '<div class="special-note">' +
+                'El mes de febrer s\'ha avançat per l\'amic invisible i anirem al cinema a veure <strong>Los juegos del hambre</strong>. ' +
+                '<a href="https://share.google/DeyCDOdWN4tP5B5Yd" target="_blank" rel="noopener noreferrer">Yelmo Cines Ànecblau</a>' +
+              '</div>'
+            : '';
+
           body.innerHTML =
             '<div class="clue-box">' +
               '<span class="clue-tag">PISTA</span>' +
@@ -841,6 +874,7 @@
             '<div class="plan-box">' +
               '<h3 class="plan-heading">' + unlockedPlan.title + '</h3>' +
               '<p class="plan-copy">' + unlockedPlan.description + '</p>' +
+              febrerExtra +
             '</div>';
         }
 
