@@ -1,3 +1,2397 @@
+
+Gemini
+Nueva conversación
+Biblioteca
+Imágenes
+Programado
+Estudiantes
+
+Más
+Nuevo cuaderno
+Gastos economics compartits
+Ciberseguretat a la IOC
+Preus Menjars
+Todos los cuadernos
+Idees regal Reis
+Ciberseguretat: Resposta a Ransomware
+Zapatillas para el Camino
+Gmail , etquetes i filtres
+Instalar Windows 11 sin TPM
+Wazuh
+IA Local, Automatització i Agents
+Projecte Gimnàs: IA i Infraestructura ASIX
+Aprender a Programar Scripts de Ciberseguridad
+Menus Diaris "Prepara'm per avui els 5 plats econòmics de < 30 min per a 4 persones, amb fotos, instruccions i on comprar a Vila
+IOC Linux Script
+Visitar Gaudí Econòmicament
+Repertoris Concerts Candlelight
+Robots aspiradors autònoms
+Consulta sobre modelo
+Origen de los canelones
+Reinstal·lació Home Assistant
+Mitjons per al Camí
+Tinc alexa a casa i cada vegada que dic alexa pon musica sencen la tele i busca spotify.... voldria
+Evitar que Alexa encengui la TV
+Calcetines Merino Camino
+Activar Tailscale Remotament
+Cines con Reclinables
+Objectiu Amic Invisible
+Sopa a l'Olla GM
+Separació de parella de fet i habitatge
+Renovar o reparar Raspberry Pi
+Comparativa preus Bonpreu
+
+Actividad
+Vilanova i la Geltrú, España
+Según tus sitios (casa)
+Conversación con Gemini
+aqui haig de modificar o es a les variables secret :
+
+name: Enviar codi mensual automatic
+
+
+
+on:
+
+schedule:
+
+# PROVA PER AVUI (22 de desembre de 2026) a les 16:15 UTC (= 17:15 hora local, UTC+1)
+
+cron: "55 19 22 12 *"
+workflow_dispatch:
+
+
+
+jobs:
+
+enviar-codi:
+
+runs-on: ubuntu-latest
+
+steps:
+
+name: Enviar correu amb el codi del mes
+env:
+
+SMTP_EMAIL: ${{ secrets.SMTP_EMAIL }}
+
+SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+
+DESTINATARI_EMAIL: "mijmacsoj@gmail.com"
+
+CODIS_JSON: ${{ secrets.CODIS_JSON }}
+
+MES_PROVA: ""
+
+run: |
+
+python3 - << 'EOF'
+
+import datetime
+
+import json
+
+import os
+
+import smtplib
+
+from email.message import EmailMessage
+
+
+
+mesos_cat = {
+
+1: "Gener", 2: "Febrer", 3: "Març", 4: "Abril",
+
+5: "Maig", 6: "Juny", 7: "Juliol", 8: "Agost",
+
+9: "Setembre", 10: "Octubre", 11: "Novembre", 12: "Desembre"
+
+}
+
+
+
+if os.environ.get("MES_PROVA", "").strip():
+
+mes_num = int(os.environ["MES_PROVA"].strip())
+
+else:
+
+mes_num = datetime.datetime.now(datetime.timezone.utc).month
+
+
+
+codis = json.loads(os.environ["CODIS_JSON"])
+
+codi = codis.get(str(mes_num))
+
+if not codi:
+
+raise ValueError(f"No s'ha trobat cap codi per al mes {mes_num}")
+
+
+
+nom_mes = mesos_cat[mes_num]
+
+url_web = "https://ijacoj2024.github.io/Regal_Reis/"
+
+
+
+msg = EmailMessage()
+
+msg["Subject"] = f"El Nostre Any de Cites · Codi de {nom_mes} 2027"
+
+msg["From"] = os.environ["SMTP_EMAIL"]
+
+msg["To"] = os.environ["DESTINATARI_EMAIL"]
+
+msg.set_content(
+
+f"Bon dia!\n\n"
+
+f"Ja tenim aquí el codi per desbloquejar el pla de {nom_mes} de 2027:\n\n"
+
+f"Codi: {codi}\n\n"
+
+f"Pots obrir el calendari aquí: {url_web}\n"
+
+)
+
+
+
+smtp_server = "smtp.gmail.com"
+
+smtp_port = 587
+
+
+
+with smtplib.SMTP(smtp_server, smtp_port) as server:
+
+server.starttls()
+
+server.login(os.environ["SMTP_EMAIL"], os.environ["SMTP_PASSWORD"])
+
+server.send_message(msg)
+
+
+
+print(f"Correu enviat correctament per al mes {mes_num} ({nom_mes}).")
+
+EOF
+
+L'has de modificar directament aquí, en aquest fitxer .yml, a la línia de DESTINATARI_EMAIL:
+
+YAML
+          DESTINATARI_EMAIL: "mijmacsoj@gmail.com"
+Canvia "mijmacsoj@gmail.com" per l'adreça de correu de la persona que vulguis i fes commit dels canvis al repositori. (Els únics valors que estan a Secrets en aquest workflow són SMTP_EMAIL, SMTP_PASSWORD i CODIS_JSON).
+
+Dos detalls ràpids a tenir en compte en aquest fitxer:
+Indentació del YAML: en el text que has enganxat, les línies - cron: "55 19 22 12 *" i - name: Enviar correu amb el codi del mes han perdut dos espais de sagnia respecte a schedule: i steps:. Assegura't que al fitxer real del repositori mantinguin la indentació correcta perquè GitHub Actions no doni error de sintaxi.
+
+Programació (cron): ara mateix té posada una línia de prova passada ("55 19 22 12 *"). Si vols que s'executi automàticament cada mes, hauràs d'actualitzar aquesta expressió cron quan toqui.
+
+si la programació tambe l'hem de canviar perque la envii el dia 1 de cada mes
+
+Perquè s'enviï el dia 1 de cada mes, l'expressió cron en format UTC és:
+
+YAML
+- cron: "0 8 1 * *"
+Això s'executa el dia 1 de cada mes a les 08:00 UTC, que a l'hivern a Catalunya (CET, UTC+1) són les 09:00 del matí i a l'estiu (CEST, UTC+2) són les 10:00 del matí. (Si vols una altra hora, només cal canviar el 8 pel número d'hora en UTC que prefereixis).
+
+Un detall important per a l'script de Python del workflow
+A l'script que has enganxat, mes_num es calcula amb:
+
+Python
+mes_num = datetime.datetime.now(datetime.timezone.utc).month
+Si el cron s'executa el dia 1 a les 08:00 UTC, el mes en UTC ja coincideix amb el mes natural. Tot i així, si mai vols que coincideixi exactament amb l'hora d'Espanya (per exemple si el poses a les 23:00 UTC de l'últim dia del mes, que ja serien les 00:00 del dia 1 en hora local), pots fer servir zoneinfo.ZoneInfo("Europe/Madrid").
+
+Aquí tens el workflow sencer ja llest per copiar, amb la sagnia (indentació) ben posada, la programació del dia 1 i el destinatari a punt perquè li posis l'adreça que vulguis:
+
+YAML
+Recorda que amb workflow_dispatch també podràs disparar-lo manualment des de la pestanya Actions de GitHub sempre que vulguis fer una prova (i fins i tot provar un mes concret si poses un número a MES_PROVA). A quina hora del dia t'agradaria que sortís el correu?
+
+i per l'amic invisible , lo ideal es que dubti o no sapigue de qui l'hi ve el regal , i clar si el dia anterior jo l'jh dono el calendari i per l'amic invisible veu un codi , potser ja dira que he estat jo ..... se t'ocurreix alguna altre manera ?
+
+Tens tota la raó: si el dia abans li regales tu la motxilla amb el calendari i l'endemà, a l'Amic Invisible, li surt un codi o una pista que encaixa directament amb el teu calendari, farà la connexió en tres segons i es perdrà el misteri de l'Amic Invisible.
+
+Per despistar i que no lligui caps tan fàcilment (o perquè fins i tot pugui sospitar d'algú altre), pots fer servir alguna d'aquestes estratègies:
+
+Donar un "regal normal" a l'Amic Invisible i camuflar el codi:
+En lloc d'entregar només un sobre amb la targeta de "Això és fer trampa", compra un detall petit i genèric (uns mitjons divertits, una xocolata, una espelma, un bolígraf...) i amaga el paperet doblat a dins del paquet, com si fos un error d'impressió, un número de sèrie o una nota absurda sense títol ("No ho tiris" o simplement el número sol sense posar "Això és fer trampa"). Així, quan obri l'Amic Invisible, la seva atenció se n'anirà al detall físic i potser ni relacionarà aquell número amb el calendari fins que tu li facis el comentari o arribi el mes de febrer.
+
+Enviar el codi amb retard o per un altre canal:
+No posis el codi físic dins l'Amic Invisible. Fes-li un regal d'Amic Invisible completament independent i, un parell de dies després (o quan toqui el mes de febrer), deixa-li el sobre petit en un lloc neutre de la casa (la bossa, el calaix, el para-sol del cotxe...) o envia-li un correu anònim. Així no podrà vincular la data ni el paquet amb l'Amic Invisible.
+
+Convertir-ho en una "pista creuada" (el que queda més divertit):
+Si vols mantenir la gràcia que el codi surti a l'Amic Invisible, fes que el text no soni a tu ni al calendari, sinó a una broma interna del grup o a una dada críptica (per exemple: un tiquet de compra fals on el "Total" o el "Núm. de comanda" sigui 783598789754, o una targeta d'un "Club Secret"). D'aquesta manera, al moment de l'Amic Invisible pensarà que és una frikada o una broma de qualsevol de la colla/família, i no ho associarà al teu regal de la motxilla fins que ja no hi hagi remei.
+
+Canviar el moment del teu regal:
+Si encara hi ets a temps, dona-li la motxilla i el calendari després de l'Amic Invisible. Així, quan obri el sobre amb el codi primer, no tindrà absolutament cap context: pensarà "Què és aquest número tan raro?" i li resultarà molt més graciós quan, al cap d'unes hores o dies, vegi el calendari i se'n recordi del paperet.
+
+Aquesta última opció (o la del tiquet fals / regal normal amb el número amagat) són les que millor protegeixen el factor sorpresa sense complicar-te gens la logística. Quina d'aquestes et quadra millor amb com teniu muntat l'Amic Invisible?
+
+pero lo del ticket fals amb quin regal aniria ? no ho entenc
+
+Perquè tingui sentit i no sembli fora de lloc, el tiquet fals ha d'anar lligat a un regal quotidià o de compra/consum que li toqui a l'Amic Invisible (no pas a un objecte decoratiu o un llibre).
+
+Aquí tens alguns exemples concrets de com encaixaria:
+
+Amb menjar, dolços, cafè o begudes:
+Si el regal de l'Amic Invisible és una capsa de bombons, xocolata, cafè, infusions o una ampolla de vi/vermell, el tiquet fals simula ser el "justificant de compra" d'aquell producte (per exemple d'una botiga inventada o gracioseta), i a sota —on hi hauria el codi de barres, el número de lot o el total— hi surt 783598789754.
+
+Amb una bossa de tela, una carmanyola o una motxilla:
+Si el regal és una bossa reutilitzable, un tàper o una motxilla, el tiquet fa com si fos el comprovant de la botiga i el codi 783598789754 apareix com a "Núm. de tiquet / referència" o "Codi de devolució".
+
+Amb qualsevol detall petit de "botiga":
+Unes llufes, un pot de crema, un joc de cartes o un objecte de broma: el tiquet acompanya el paquet com si algú hagués deixat el comprovant dins per error, però amb el número clau amagat allà entremig.
+
+Per què despista?
+Perquè quan obri el regal de l'Amic Invisible veurà un tiquet amb un to de broma i un número llarg que no diu "trampa" ni esmenta el calendari. Ho prendrà per una ximpleria més del joc de l'Amic Invisible, i no farà el clic fins que li diguis de viva veu o li toqui el mes de febrer.
+
+Si ja tens pensat què li regalaràs a l'Amic Invisible, digue'm quin detall és i t'adapto el tiquet perquè hi encaixi a la perfecció.
+
+per que també havia pensat ficar-li com a regal una bossa de palomitas i aquí clar el dubte es que pensara que això per que es ? i suposo que igual pensa per anar al cinema i amb qui anirà , se suposa que amb mi ...no se
+
+Tens molt bon ull: una bossa de crispetes tota sola és una pista bastant evident que apunta a cinema, i si a sobre el dia abans ja li has regalat la motxilla amb el calendari, lligarà caps de seguida i pensarà que ets tu.
+
+Ara bé, la idea de les crispetes és molt bona si la camufles una mica perquè no cridi "cinema per a dos" des del primer segon:
+
+Converteix-ho en un "kit de sofà i manta" (no de cinema): si a la bossa de crispetes hi sumes unes xocolatines, unes llaminadures o una infusió/beguda, ja no sembla una pista per anar al cinema amb tu, sinó un regal típic i genèric d'Amic Invisible ("per a la pròxima marató de sèries a casa"). Qualsevol de la família o del grup ho podria regalar.
+
+Enganxa-hi el codi com si fos un "lot" o "número de sorteig": en lloc de posar la targeta de "Això és fer trampa", posa-hi un tiquet fals enganxat a la bossa que digui alguna cosa tipus "Lot: 783598789754" o "Codi de comanda". No sospitarà res en aquell moment, i quan arribi el febrer i vegi la pista del cinema al calendari, li farà el clic i li encantarà la connexió.
+
+Fes-ho absolutament absurd (per despistar): si li regales una bossa de crispetes sola, pots jugar la carta de la broma ("Per si la pel·lícula de Nadal és un avorriment"), així desvia l'atenció cap a l'humor i no cap al teu regal de la motxilla.
+
+En resum: si les crispetes van soles i amb una nota misteriosa, et pillarà. Si les disfresses de regal típic de picoteig per a casa (amb un tiquet o nota neutra on surti el número discretament), passarà totalment desapercebut fins que toqui obrir el febrer.
+
+clar es que l'hi vull regalar el 27 per anar el 29 al cinema , llavors no puc esperar al febrer. I potser si que l'hi fico algun sobre de té amb la bosseta de palomites per fer a casa i també l'hi ficaré lo del ticket de trampa , es que si no o potser lo que fare sera , crec que som 6 i anirem deixant el regal de cadasqú pero els altres no poden veure que deixem per no saber de qui és el regal i jo deixaré dues coses les palomites i el ticket en un sobre i llavors quan contem veurem que sobrarà un regal ...
+
+Això canvia molt la jugada —i té tota la gràcia si el pla és per al 29 i el regal és el 27! Si és per a ara mateix, no cal amagar-ho tant per al febrer, sinó fer que el gir sigui divertit al moment.
+
+Com plantejar-ho segons el que tens al cap
+Opció 1: el paquet "sofà i manta" amb el sobre de trampa a dins
+Posa la bossa de crispetes per fer a casa amb un parell de sobres de te o infusió, i a dins (o enganxat al paquet) hi poses el sobre petit de "Això és fer trampa" (o el tiquet). Així el regal té cos per si sol i la gràcia del sobre s'entén de seguida sense que sembli un simple paper solt.
+
+Opció 2: deixar dues coses en el recompte de 6
+Si sou 6 i cadascú deixa el seu detall sense que es vegi qui el posa, deixar un paquet amb les crispetes + te i, a banda, el sobre petit pot generar un moment molt divertit quan compteu i en sobri un ("Ei, aquí n'hi ha set o hi ha un extra!"). L'únic detall a vigilar és que, si tothom té un regal assignat, algú podria preguntar-se de qui és l'extra o si li ha tocat doble a algú —però si ho feu de manera informal o entre amics/família, sovint fa gràcia i descol·loca una mica.
+
+Un petit truc perquè sigui encara més rodó
+Com que el pla és per al 29 (a dos dies vista del 27), assegura't que el sobre o la nota deixi clar que és un "avançament" o una "trampa exprés" per aquests dies, i no del calendari mensual, perquè no es confongui amb les dates del mes següent.
+
+Si vols, et preparo un text curt i en blanc i negre per al sobre petit o per al tiquet que acompanyi les crispetes i el te del dia 27. Com ho veus?
+
+si
+
+Aquí tens un HTML llest per imprimir en blanc i negre i posar dins del paquet de crispetes i te del dia 27, pensat perquè connecti amb el pla del dia 29 sense destapar-ho tot d'entrada:
+
+HTML
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tiquet Trampa · Dia 27</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #ffffff;
+      color: #111111;
+      font-family: "Courier New", Courier, monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .tiquet {
+      width: 240px;
+      border: 2px dashed #111111;
+      padding: 16px 14px;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .capcalera {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid #111111;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .titol {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .text {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.38;
+      margin: 0 0 12px;
+    }
+
+    .codi-caixa {
+      border: 2px solid #111111;
+      padding: 8px 6px;
+      margin: 10px 0 12px;
+      background: #f3f3f3;
+    }
+
+    .codi-etiqueta {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+
+    .codi-valor {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .peu {
+      font-size: 0.76rem;
+      border-top: 1.5px dashed #111111;
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        min-height: auto;
+        display: block;
+      }
+      .tiquet {
+        margin: 10mm auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="tiquet">
+    <div class="capcalera">Amic Invisible · Extra Exprés</div>
+    <h1 class="titol">Això és fer trampa</h1>
+    <p class="text">
+      Crispetes i te per fer boca...<br />
+      Però el dia <strong>29</strong> toca sortir a veure alguna cosa!
+    </p>
+
+    <div class="codi-caixa">
+      <span class="codi-etiqueta">Clau d’accés</span>
+      <span class="codi-valor">783598789754</span>
+    </div>
+
+    <div class="peu">
+      Guarda’l fins al dia 29.<br />
+      No facis trampes abans d’hora!
+    </div>
+  </div>
+</body>
+</html>
+Si prefereixes que no esmenti el dia 29 (per fer-ho encara més enigmàtic fins que obri el paquet), canvia la frase per: "Crispetes i te per avui... però guarda això per quan toqui sortir". Li farà gràcia quan ho llegeixi?
+
+vull fer coincidir un dinar un dissabte per exemple 27 de març al restaurant prodigi de barcelona (una degustació) , crec que es a carrer girona 145 i despres anar a un concert candeligt de les 19:00 pero com que al concert haig d'arribar 30' abans osigui 18:30 fes-me la ruta adient per arribar a temps (no portaré cotxe)
+
+El Restaurant Prodigi és efectivament al carrer de Girona, 145 (a prop de Verdaguer) i el dissabte obre per dinar a partir de les 12:45 (fins a les 15:00). Com que el 27 de març de 2027 cau en dissabte, el marge per fer un menú degustació i arribar a les 18:30 al concert de les 19:00 és ajustat però viable si no s'allarga gaire la sobretaula.
+
+1. Anada des de Vilanova i la Geltrú al Restaurant Prodigi
+Tren + Metro: Agafa un tren des de l'estació de Vilanova i la Geltrú fins a Barcelona-Sants (uns 35–40 minuts) i enllaça amb la L5 (blava) de metro fins a Verdaguer, a pocs minuts a peu del carrer de Girona, 145.
+
+Hora orientativa: Per arribar al voltant de l'obertura (12:45) o poc després, calcula sortir de Vilanova a mig matí (per exemple al voltant de les 11:00–11:30, segons l'horari definitiu de Rodalies/Regionals aquell dia).
+
+2. Sortida del restaurant per arribar a les 18:30 al concert
+Un menú degustació sol durar entre 1,5 i 2,5 hores. Si comences a dinar cap a les 13:00, hauries de preveure aixecar-te de taula cap a les 15:00–15:30 (o a tot estirar cap a les 17:45–18:00 com a límit absolut per moure't cap al concert, depenent de quina sala de Barcelona faci el Candlelight).
+
+Els trajectes en transport públic des de Carrer de Girona, 145 per ser-hi a les 18:30 són:
+
+Si el concert és al Palau de la Música Catalana (C/ Palau de la Música, 4-6): És la opció més directa; uns 4 minuts a peu fins a Verdaguer, L4 (groga) fins a Urquinaona (3 parades) i uns 3 minuts a peu (~12 minuts en total). Cal sortir del restaurant cap a les 18:10–18:15. Google Maps
+
+Si el concert és al Reial Cercle Artístic de Barcelona (Carrer dels Arcs, 5): Uns 4 minuts a peu fins a Verdaguer, L4 (groga) fins a Jaume I (4 parades) i uns 6 minuts a peu (~17 minuts en total). Millor sortir del restaurant cap a les 18:05–18:10. Google Maps
+
+Si el concert és a l'Auditori de l'Illa Diagonal (Av. Diagonal, 547): Uns 19 minuts en total, per exemple amb el bus 34 des de Diagonal - Estació Verdaguer fins a Av de Sarrià - Diagonal (6 parades) i uns 5 minuts a peu. Convé sortir cap a les 18:00–18:05 per anar amb marge. Google Maps
+
+Recomanació pràctica per no anar a cuixes
+Reserva a primera hora (12:45–13:00): Així el ritme del menú degustació és còmode i pots fer una petita passejada tranquil·la abans de l'hora límit d'sortida.
+
+Avisa al restaurant de l'hora del concert: Quan reservis o en asseure't, comenta-ho perquè el servei del menú vagi fluid i no s'allargui més del compte.
+
+Confirma el recinte exacte del Candlelight: Com que Barcelona té diverses sales que acullen concerts Candlelight, revisa a l'entrada quin espai et toca per ajustar els minuts exactes del trajecte.
+
+
+57 min
+
+1h 3 min
+
+12h 51 min
+
+3h 8 min
+ Vilanova I La Geltrú 
+R2
+L5
+19:08 – 20:09
+ R2 - Barcelona Estació de França 
+47 min · 9 escalas
+ Camina hasta Sants Estació 
+2 min · 63 m
+ L5 - Vall d'Hebron 
+6 min · 4 escalas
+ Ir a pie a Carrer de Girona 
+1 min · 83 m
+ Carrer de Girona 
+quines butaques em recomanes aqui ?
+
+En aquesta sala (Petit Palau, dins del Palau de la Música Catalana) els concerts Candlelight són bastant íntims i amb bona acústica gairebé arreu, així que la diferència principal entre zones és la distància a l'escenari i el preu.   
+image_9511f8.jpg
+
+Mirant el mapa de la captura, aquesta és la meva recomanació:
+
+Millor relació qualitat-preu (la que ja tens marcada): Zona B (31,00 €)
+És una opció molt equilibrada: estàs prou a prop de l'escenari i de les espelmes per viure l'ambient de ple, però t'estalvies una mica respecte a les primeres files. A més, a l'estar una mica més enrere que la A, tens una vista més general de tota la composició d'espelmes i dels músics.
+
+Si et fa gràcia viure-ho al màxim de prop: Zona A (35,00 €)
+Per només 4 € més per entrada, estaràs a les primeres files davant mateix dels intèrprets (Manfred Quartet). En un concert de quartet de corda i espelmes, si vols un toc més especial per a una cita, la diferència de preu és petita. (Només vigila que, si arribes just, et pot tocar una fila una mica més lateral).
+
+Opció econòmica: Zona C (26,00 €)
+També és una bona alternativa si no t'importa estar a la meitat posterior de la platea, ja que la sala no és gegant i la visibilitat central continua sent correcta.
+
+La que evitaria: Zona D (19,00 €)
+És la franja més allunyada al fons de la sala; tot i que s'escolta bé, es perd part de la màgia de les espelmes de prop.
+
+
+image_9511f8.jpg
+Consell pràctic important
+A Fever, en els concerts Candlelight les entrades solen ser per ordre d'arribada dins de cada zona (no butaca numerada fixa). Com que ja tenies previst arribar 30 minuts abans (18:30), això et jugarà molt a favor: podràs triar els millors seients centrals dins la zona que compris (tant si tries A com B).
+
+Per cert, un detall per a la ruta: com que el concert és al Petit Palau (al mateix complex del Palau de la Música Catalana, C/ Palau de la Música, 4-6), et queda a només 12 minuts en metro (L4) des del restaurant Prodigi.   
+image_9511f8.jpg
+
+a on recomanes veure el concert del candelight a barcelona , es a dir quin lloc dels que fan aquests concerts te menys queixes i es pot veure millor, hi ha que diueen que certs espais hi ha cadires incomodes i molt juntes, uns altres que hi ha poques veles, uns altres que els muscis malament ... revisa les critiques i recomanem el que es representi millor experiencia
+
+Després de revisar les crítiques reals dels assistents a Barcelona, la diferència entre una experiència màgica i una decepció depèn gairebé sempre del recinte (cadires, visibilitat, acústica i climatització).
+
+Aquí tens la comparativa dels principals espais de Candlelight a Barcelona i quin et recomano segons el que prioritzis:
+
+1. Petit Palau (Palau de la Música Catalana) — La millor opció global en comoditat i acústica
+Punts forts: Disposa de butaques de teatre reals (molt més còmodes que les cadires plegables o bancs durs d'altres sales) i una acústica excel·lent. A més, els comentaris destaquen molt positivament que el so arriba bé i la comoditat de l'espai.
+
+Punts febles (crítiques): Alguns assistents es queixen que, en ser un auditori modern i tancat, no és la sala modernista principal del Palau de la Música Catalana i es perd una mica l'efecte "palau històric". Si et toquen les primeres files molt baixes o laterals, alguna gent comenta que les espelmes tapen parcialment la visió dels músics.
+
+Veredicte: Si prioritzes estar còmode, bona temperatura, bona organització i escoltar-ho bé, és la millor aposta (i a més et queda a 12 minuts en metro del restaurant Prodigi).
+
+2. Cripta de la Colònia Güell (Cripta Gaudí) — La més espectacular visualment, però incòmoda
+Punts forts: L'entorn arquitectònic de Gaudí ple d'espelmes rep molt bones valoracions (al voltant de 4,6/5) i la majoria coinciden que visualment és "màgic" i únic.
+
+Punts febles (crítiques): És on hi ha més queixes de comoditat: els seients són durs i incòmodes, fa bastant fred a l'hivern (fins i tot gent amb anorac i bufanda) i hi ha comentaris que la distribució lateral de la Zona A té visió limitada. A més, queda fora de Barcelona (Santa Coloma de Cervelló / Colònia Güell), així que per combinar-ho amb un dinar al centre no és gens pràctic.
+
+3. Reial Cercle Artístic de Barcelona — Cèntric, però amb les pitjors queixes d'espai
+Punts forts: Està molt ben situat al centre (Carrer dels Arcs, 5) i té un encant històric en un saló petit.
+
+Punts febles (crítiques): Concentra força queixes per les cadires plegables incòmodes, calor a la sala i a la sala d'espera, i perquè si et toca a les files de darrere gairebé no veus les espelmes. Alguns usuaris també diuen que en les fotos sembla molt més gran del que és en realitat.
+
+Què et recomano per al teu pla del 27 de març?
+Sense dubte, queda't amb el Petit Palau (Palau de la Música Catalana):
+
+Evites les cadires plegables i els bancs durs del Reial Cercle Artístic o la Cripta Gaudí.
+
+Et queda a tocar del restaurant Prodigi (només 3 parades de L4).
+
+Truc per triar butaca al Petit Palau: La Zona B (o les files centrals de la Zona A) és la que millor funciona perquè tens una vista elevada i centrada de tot l'escenari i les espelmes, sense que el terra pla o els laterals et tapin els músics.
+
+Pel que fa als músics, les crítiques a Candlelight varien una mica segons el dia, però el quartet que acostuma a tocar el programa de Queen & ABBA (Manfred Quartet, el que apareixia a la teva captura) té en general valoracions molt bones pel ritme i l'execució.
+
+per al març esborra lo que hi ha i modifica fica que tenim dinar el dia 27 de març a les 14:45 al restarant Prodigi de Barcelona i a les 18:30 estarem a unaltre lloc ..........
+
+Aquí tens la proposta de text per substituir el contingut actual de la targeta del Mes 03 (Març) sense destapar la sorpresa del vespre:
+
+Títol: Dinar especial i sorpresa a Barcelona
+
+Pista: “El teu mes especial, un dinar per celebrar-ho junts... i després ja veurem!”
+
+Descripció: El dia 27 de març tenim dinar a les 14:45 al restaurant Prodigi de Barcelona. I no facis plans per després, perquè a les 18:30 estarem a un altre lloc...
+
+(He eliminat les referències al concert Candlelight, al sopar d'aniversari i els enllaços de Fever).
+
+Si vols que t'actualitzi directament l'objecte del codi (o que t'ajudi a tornar a generar el lockedPayload xifrat del mes de març), enganxa aquí el fragment del teu fitxer HTML/JS i t'ho deixo llest per copiar i enganxar.
+
+<!DOCTYPE html>
+
+<html lang="ca">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>El Nostre Any de Cites: 12 Mesos, 12 Plans</title>
+
+<style>
+
+:root {
+
+--bg-page: #faf6ef;
+
+--bg-card: #ffffff;
+
+--bg-locked: #f4ede1;
+
+--bg-warm: #f2e8d8;
+
+--ink-main: #231f1b;
+
+--ink-sub: #5c5349;
+
+--ink-muted: #7c7165;
+
+--crimson: #9b292b;
+
+--crimson-dark: #7c1f20;
+
+--pine: #2d5c45;
+
+--pine-soft: #e8f2ec;
+
+--gold: #b48228;
+
+--border: #e5dac8;
+
+--border-strong: #d3c3aa;
+
+--shadow-sm: 0 6px 20px -10px rgba(35, 31, 27, 0.1);
+
+--shadow-md: 0 14px 28px -10px rgba(35, 31, 27, 0.16);
+
+--radius-lg: 22px;
+
+--radius-md: 14px;
+
+--radius-pill: 999px;
+
+--ease: 0.2s ease;
+
+}
+
+
+
+*, *::before, *::after {
+
+box-sizing: border-box;
+
+}
+
+
+
+html, body {
+
+margin: 0;
+
+padding: 0;
+
+background-color: var(--bg-page);
+
+color: var(--ink-main);
+
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+line-height: 1.55;
+
+-webkit-font-smoothing: antialiased;
+
+}
+
+
+
+.wrap {
+
+max-width: 1120px;
+
+margin: 0 auto;
+
+padding: 0 20px;
+
+}
+
+
+
+.hero {
+
+background: linear-gradient(180deg, #fffcf7 0%, var(--bg-warm) 100%);
+
+border-bottom: 1px solid var(--border);
+
+padding: 34px 0 28px;
+
+}
+
+
+
+.holiday-badge {
+
+display: inline-flex;
+
+align-items: center;
+
+gap: 8px;
+
+padding: 6px 14px;
+
+border-radius: var(--radius-pill);
+
+background-color: rgba(155, 41, 43, 0.09);
+
+border: 1px solid rgba(155, 41, 43, 0.22);
+
+color: var(--crimson);
+
+font-size: 0.8rem;
+
+font-weight: 700;
+
+letter-spacing: 0.05em;
+
+text-transform: uppercase;
+
+margin-bottom: 14px;
+
+}
+
+
+
+.hero-title {
+
+margin: 0 0 8px;
+
+font-size: clamp(1.75rem, 4vw, 2.5rem);
+
+line-height: 1.18;
+
+font-weight: 700;
+
+letter-spacing: -0.02em;
+
+color: var(--ink-main);
+
+}
+
+
+
+.hero-subtitle {
+
+margin: 0 0 18px;
+
+font-size: 1.04rem;
+
+font-weight: 600;
+
+color: var(--pine);
+
+}
+
+
+
+.dedication {
+
+background-color: var(--bg-card);
+
+border: 1px solid var(--border);
+
+border-left: 4px solid var(--gold);
+
+border-radius: var(--radius-md);
+
+padding: 16px 20px;
+
+box-shadow: var(--shadow-sm);
+
+}
+
+
+
+.dedication-label {
+
+display: block;
+
+font-size: 0.75rem;
+
+font-weight: 700;
+
+text-transform: uppercase;
+
+letter-spacing: 0.05em;
+
+color: var(--gold);
+
+margin-bottom: 4px;
+
+}
+
+
+
+.dedication-copy {
+
+margin: 0;
+
+font-size: 0.98rem;
+
+color: var(--ink-main);
+
+}
+
+
+
+.control-panel {
+
+margin-top: 22px;
+
+background-color: var(--bg-card);
+
+border: 1px solid var(--border);
+
+border-radius: var(--radius-lg);
+
+padding: 16px 20px;
+
+display: flex;
+
+flex-wrap: wrap;
+
+align-items: center;
+
+justify-content: space-between;
+
+gap: 14px;
+
+box-shadow: var(--shadow-sm);
+
+}
+
+
+
+.counter-group {
+
+display: flex;
+
+flex-wrap: wrap;
+
+align-items: center;
+
+gap: 12px;
+
+}
+
+
+
+.counter-pill {
+
+background-color: var(--bg-warm);
+
+border: 1px solid var(--border);
+
+color: var(--ink-main);
+
+font-size: 1.02rem;
+
+font-weight: 700;
+
+padding: 6px 14px;
+
+border-radius: var(--radius-pill);
+
+}
+
+
+
+.counter-note {
+
+font-size: 0.9rem;
+
+color: var(--ink-sub);
+
+}
+
+
+
+.alert-banner {
+
+margin-top: 16px;
+
+background-color: #fff5e5;
+
+border: 1px solid #e6c690;
+
+color: #5b3c0b;
+
+border-radius: var(--radius-md);
+
+padding: 12px 16px;
+
+display: none;
+
+align-items: center;
+
+justify-content: space-between;
+
+gap: 12px;
+
+font-size: 0.92rem;
+
+}
+
+
+
+.alert-banner.is-open {
+
+display: flex;
+
+}
+
+
+
+.alert-close {
+
+appearance: none;
+
+background: transparent;
+
+border: none;
+
+color: inherit;
+
+font-size: 1.05rem;
+
+font-weight: 700;
+
+padding: 4px 8px;
+
+border-radius: 8px;
+
+cursor: pointer;
+
+}
+
+
+
+.calendar-area {
+
+padding: 28px 0 56px;
+
+}
+
+
+
+.calendar-grid {
+
+display: grid;
+
+grid-template-columns: repeat(1, minmax(0, 1fr));
+
+gap: 20px;
+
+}
+
+
+
+@media (min-width: 640px) {
+
+.calendar-grid {
+
+grid-template-columns: repeat(2, minmax(0, 1fr));
+
+}
+
+}
+
+
+
+@media (min-width: 980px) {
+
+.calendar-grid {
+
+grid-template-columns: repeat(3, minmax(0, 1fr));
+
+}
+
+}
+
+
+
+.card {
+
+background-color: var(--bg-card);
+
+border: 1px solid var(--border);
+
+border-radius: var(--radius-lg);
+
+padding: 22px;
+
+display: flex;
+
+flex-direction: column;
+
+justify-content: space-between;
+
+gap: 16px;
+
+box-shadow: var(--shadow-sm);
+
+transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+
+}
+
+
+
+.card.is-locked {
+
+background-color: var(--bg-locked);
+
+cursor: pointer;
+
+}
+
+
+
+.card.is-locked:hover {
+
+transform: translateY(-3px);
+
+box-shadow: var(--shadow-md);
+
+border-color: var(--gold);
+
+}
+
+
+
+.card.is-unlocked:hover {
+
+transform: translateY(-3px);
+
+box-shadow: var(--shadow-md);
+
+border-color: var(--border-strong);
+
+}
+
+
+
+.card.is-completed {
+
+border-color: rgba(45, 92, 69, 0.45);
+
+background-color: #f7fbf9;
+
+}
+
+
+
+.card-header {
+
+display: flex;
+
+align-items: flex-start;
+
+justify-content: space-between;
+
+gap: 12px;
+
+}
+
+
+
+.month-meta {
+
+display: flex;
+
+align-items: center;
+
+gap: 12px;
+
+}
+
+
+
+.clue-visual {
+
+width: 48px;
+
+height: 48px;
+
+border-radius: var(--radius-md);
+
+background-color: var(--bg-warm);
+
+border: 1px solid var(--border);
+
+display: flex;
+
+align-items: center;
+
+justify-content: center;
+
+font-size: 1.45rem;
+
+flex-shrink: 0;
+
+}
+
+
+
+.month-index {
+
+display: block;
+
+font-size: 0.74rem;
+
+font-weight: 700;
+
+text-transform: uppercase;
+
+letter-spacing: 0.06em;
+
+color: var(--ink-muted);
+
+}
+
+
+
+.month-title {
+
+margin: 2px 0 0;
+
+font-size: 1.25rem;
+
+font-weight: 700;
+
+color: var(--ink-main);
+
+}
+
+
+
+.pill-locked {
+
+display: inline-flex;
+
+align-items: center;
+
+gap: 5px;
+
+font-size: 0.76rem;
+
+font-weight: 600;
+
+color: var(--crimson);
+
+background-color: rgba(155, 41, 43, 0.09);
+
+border: 1px solid rgba(155, 41, 43, 0.22);
+
+padding: 5px 10px;
+
+border-radius: var(--radius-pill);
+
+white-space: nowrap;
+
+}
+
+
+
+.pill-open {
+
+display: inline-flex;
+
+align-items: center;
+
+gap: 5px;
+
+font-size: 0.76rem;
+
+font-weight: 700;
+
+color: var(--pine);
+
+background-color: var(--pine-soft);
+
+border: 1px solid rgba(45, 92, 69, 0.28);
+
+padding: 5px 10px;
+
+border-radius: var(--radius-pill);
+
+white-space: nowrap;
+
+}
+
+
+
+.clue-box {
+
+margin-top: 16px;
+
+background-color: rgba(255, 255, 255, 0.75);
+
+border: 1px dashed var(--border-strong);
+
+border-radius: var(--radius-md);
+
+padding: 12px 14px;
+
+}
+
+
+
+.clue-tag {
+
+display: block;
+
+font-size: 0.72rem;
+
+font-weight: 700;
+
+text-transform: uppercase;
+
+letter-spacing: 0.05em;
+
+color: var(--ink-muted);
+
+margin-bottom: 3px;
+
+}
+
+
+
+.clue-text {
+
+margin: 0;
+
+font-size: 0.94rem;
+
+font-style: italic;
+
+color: var(--ink-main);
+
+}
+
+
+
+.unlock-form {
+
+margin-top: 12px;
+
+display: flex;
+
+gap: 8px;
+
+}
+
+
+
+.unlock-input {
+
+flex: 1;
+
+min-width: 0;
+
+padding: 8px 12px;
+
+border-radius: var(--radius-md);
+
+border: 1px solid var(--border-strong);
+
+background-color: var(--bg-card);
+
+color: var(--ink-main);
+
+font-family: inherit;
+
+font-size: 0.9rem;
+
+}
+
+
+
+.unlock-btn-submit {
+
+appearance: none;
+
+border: none;
+
+border-radius: var(--radius-md);
+
+background-color: var(--crimson);
+
+color: #ffffff;
+
+font-family: inherit;
+
+font-size: 0.88rem;
+
+font-weight: 600;
+
+padding: 8px 14px;
+
+cursor: pointer;
+
+}
+
+
+
+.unlock-btn-submit:hover {
+
+background-color: var(--crimson-dark);
+
+}
+
+
+
+.error-msg {
+
+margin: 6px 0 0;
+
+font-size: 0.82rem;
+
+color: var(--crimson);
+
+font-weight: 600;
+
+}
+
+
+
+.plan-box {
+
+margin-top: 16px;
+
+display: flex;
+
+flex-direction: column;
+
+gap: 8px;
+
+}
+
+
+
+.plan-heading {
+
+margin: 0;
+
+font-size: 1.12rem;
+
+font-weight: 700;
+
+color: var(--ink-main);
+
+}
+
+
+
+.plan-copy {
+
+margin: 0;
+
+font-size: 0.94rem;
+
+color: var(--ink-sub);
+
+}
+
+
+
+.plan-copy a {
+
+color: var(--pine);
+
+font-weight: 600;
+
+text-decoration: underline;
+
+text-underline-offset: 2px;
+
+}
+
+
+
+.plan-copy a:hover {
+
+color: var(--crimson);
+
+}
+
+
+
+.special-note {
+
+margin-top: 6px;
+
+background-color: #fff8eb;
+
+border-left: 3px solid var(--gold);
+
+border-radius: 10px;
+
+padding: 10px 12px;
+
+font-size: 0.9rem;
+
+color: var(--ink-main);
+
+}
+
+
+
+.special-note a {
+
+color: var(--crimson);
+
+font-weight: 600;
+
+text-decoration: underline;
+
+text-underline-offset: 2px;
+
+}
+
+
+
+.card-footer {
+
+display: flex;
+
+align-items: center;
+
+justify-content: space-between;
+
+gap: 10px;
+
+padding-top: 12px;
+
+border-top: 1px solid var(--border);
+
+}
+
+
+
+.card-hint {
+
+font-size: 0.8rem;
+
+color: var(--ink-muted);
+
+}
+
+
+
+.card-actions {
+
+display: flex;
+
+align-items: center;
+
+gap: 8px;
+
+margin-left: auto;
+
+}
+
+
+
+.lock-toggle {
+
+appearance: none;
+
+border: 1px solid var(--border-strong);
+
+background-color: var(--bg-card);
+
+color: var(--ink-sub);
+
+font-family: inherit;
+
+font-size: 0.84rem;
+
+font-weight: 600;
+
+padding: 8px 12px;
+
+border-radius: var(--radius-pill);
+
+cursor: pointer;
+
+transition: all var(--ease);
+
+}
+
+
+
+.lock-toggle:hover {
+
+border-color: var(--crimson);
+
+background-color: rgba(155, 41, 43, 0.08);
+
+color: var(--crimson);
+
+}
+
+
+
+.done-toggle {
+
+appearance: none;
+
+border: 1px solid var(--border-strong);
+
+background-color: var(--bg-warm);
+
+color: var(--ink-main);
+
+font-family: inherit;
+
+font-size: 0.86rem;
+
+font-weight: 600;
+
+padding: 8px 14px;
+
+border-radius: var(--radius-pill);
+
+cursor: pointer;
+
+transition: all var(--ease);
+
+}
+
+
+
+.done-toggle:hover {
+
+border-color: var(--pine);
+
+background-color: var(--pine-soft);
+
+color: var(--pine);
+
+}
+
+
+
+.done-toggle.is-done {
+
+background-color: var(--pine);
+
+border-color: var(--pine);
+
+color: #ffffff;
+
+}
+
+
+
+.site-footer {
+
+border-top: 1px solid var(--border);
+
+background-color: var(--bg-warm);
+
+padding: 20px 0;
+
+text-align: center;
+
+font-size: 0.86rem;
+
+color: var(--ink-sub);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="hero">
+
+<div class="wrap">
+
+<div class="holiday-badge">
+
+<span>🎄</span>
+
+<span>Regal de Nadal · 12 Mesos, 12 Plans</span>
+
+</div>
+
+<h1 class="hero-title">El Nostre Any de Cites: 12 Mesos, 12 Plans</h1>
+
+<p class="hero-subtitle">Un any sencer per compartir passes, descobertes i moments junts.</p>
+
+
+
+<div class="dedication">
+
+<span class="dedication-label">Dedicatòria de Nadal</span>
+
+<p class="dedication-copy">
+
+Bon Nadal! Aquesta motxilla porta a dins el punt de partida i aquest codi obre dotze cites per anar gaudint mes a mes al llarg de tot l’any.
+
+</p>
+
+</div>
+
+
+
+<div class="control-panel" role="region" aria-label="Controls de simulació del calendari">
+
+<div class="counter-group">
+
+<span id="openCounter" class="counter-pill">0 / 12 mesos oberts</span>
+
+<span id="modeDescription" class="counter-note">
+
+Introdueix el codi del mes que rebràs per correu per desbloquejar el pla corresponent.
+
+</span>
+
+</div>
+
+</div>
+
+
+
+<div id="lockedAlert" class="alert-banner" role="status" aria-live="polite">
+
+<span id="lockedAlertText"></span>
+
+<button type="button" class="alert-close" aria-label="Tancar avís" onclick="closeLockedAlert()">✕</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<main class="calendar-area">
+
+<div class="wrap">
+
+<div id="calendarGrid" class="calendar-grid"></div>
+
+</div>
+
+</main>
+
+
+
+<footer class="site-footer">
+
+<div class="wrap">
+
+El Nostre Any de Cites: 12 Mesos, 12 Plans · Edició de Nadal
+
+</div>
+
+</footer>
+
+
+
+<script>
+
+const CARNIVAL_MASK_SVG =
+
+'<svg width="28" height="18" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+
+'<path d="M4 12C12 8 22 10 32 14C42 10 52 8 60 12C62 20 58 30 48 31C39 32 35 25 32 25C29 25 25 32 16 31C6 30 2 20 4 12Z" fill="#9b292b" stroke="#5c141d" stroke-width="2.5" stroke-linejoin="round"/>' +
+
+'<ellipse cx="20" cy="20" rx="6.5" ry="4.5" fill="#faf6ef" stroke="#5c141d" stroke-width="2"/>' +
+
+'<ellipse cx="44" cy="20" rx="6.5" ry="4.5" fill="#faf6ef" stroke="#5c141d" stroke-width="2"/>' +
+
+'<path d="M26.5 19.5C29 18 35 18 37.5 19.5" stroke="#b48228" stroke-width="2" stroke-linecap="round"/>' +
+
+'<path d="M4 12L1 8M60 12L63 8" stroke="#b48228" stroke-width="2.5" stroke-linecap="round"/>' +
+
+'</svg>';
+
+
+
+const MONTHS_META = [
+
+{
+
+"month": "Gener",
+
+"icon": "🎒",
+
+"clue": "Pas ferm, motxilla nova a l’esquena i entrenament per fer cames",
+
+"codeHash": "f02eb95398ab6f4a6950faece85781db607515f3ec5e397c053a3577f4a8c480",
+
+"lockedPayload": "NizP5IEKuWhq0znxrJIRerMLJLZd3z/z9i47KVVRPCgpa5v9hwOsKyKQH/YbU1RktxRhuUXfFbLoguR9WFB9Wyxgz+SUAbNofNMY+quDBn2iEii3R91s8cYgJDRSVDlpbWqc6JsSri8+kBH6tpRUPOWEwUsYz3a46GEofXBUfVwsYtrklEazamUT/AzgwB958gct+HmeJLClJSwxHHMyYTUnm/2QFPw6Ip4K/qrAGXumHii0RZ568+goPTdTWy4oJC7Y7Jmleysk0R3yusAE138FL7FK3znz8SQ7MFMVPmkha9X520bgK3CZDvq+3Sg2uhI1qFrFefzzKCU8UloraWNt2vnaArU4NZII8KqJW3C3EiC0RcA/t7h1eW8LDAEqbXra/5IDqHcM0yP9tIEaf45EYapMk2uPpy8mMkxQM20/Upmzsw+oMjHRGPr4rBU0hgctuUCeavzkf2mfixVhaW1myeiTW4BoOIUI76vaWzuiBzO7WtEyuucgZz5dQXJrLCHM6JdJuiU5iSC9+JQVZrUDNeV13Qmx6SAnNmAXfXooYobR1wizJSCUEvqqvFYqlA81oEjfMrbpYRk8TlZ9bChim8uaD6R2f5BCsfqd"
+
+},
+
+{
+
+"month": "Febrer",
+
+"icon": CARNIVAL_MASK_SVG,
+
+"clue": "Carnavalenc, una mica trampos i ideal per trencar la rutina amb una història diferent.",
+
+"codeHash": "8ac406a1cf29db47515c7ee393f906453a02fcde9c7f5558fbe725b397f831e8",
+
+"lockedPayload": "LSTZVWszQLnNkBIj5RLi8V+thManckOM0+v9scz3FIYyY95fbTZV757dP2ixVc7+HrnL1eYnSYjT+/2uzPVcwXZlxFJ6MkS7lpInL/4F6rAKpYqUtjdLK0TkX2/OoFTFdnfYWT8zTLuB2z8t/h6v9BrrjMG1JgeA0+75sI2gVoQ7ad4ccH9Q9dfRMCxI36/1EeuK16cwRpvdquE="
+
+},
+
+{
+
+"month": "Març",
+
+"icon": "🥂",
+
+"clue": "El teu mes especial, una vetllada màgica i un brindis per celebrar-ho junts",
+
+"codeHash": "e3333f9f1c12785b3c2f5f926af77164181ad31fd1e21feb5506489eda285754",
+
+"lockedPayload": "L0kdSRNj9t3Ch7Ck8F5z70b3dpMMJ4pjFhPSm0cNuUUnBBlBFS/3HXg8kqX3S3PvQbZHm0BvxGIfCdaBWl2kDDsFSxpFTPaTnceBqv1U1S4SsxKTDCqQYwgJ1IFaDbEINkscTkds/JGbwIG/vn5381a7UJ4LJI5yWhuVn1INvAkhBklEAi//mouFlrjuWHrwV6QVm0I2iCYJFcWSQQ21FiQOCkkGY7OPlMCUqupOOL0OthWaECaAOyZY3YdHXaNfe0QPRRFq4YqIi5Ck8xJ7sgPlA8VXc7okWg7UgVRIpFgISTZCC279lKSH07n7USvBELlanRImiGMIJpfNcEy+ATgOBUkAZ+fF2Omc6/NYfPJA91GXQi+JdVpChc8cTO5FltxJHAYv+42dw86XvFVi6UKkD91NJYNwHwjAgx1Ovwh7BkYWUz6gy8D50evqXGT6V6MIrkAchGobFN6vEQ2iADhWNQIJYPyPncuWucIfKNJCtFwx0WPUJhta85ZFSKJZewpXDkVy"
+
+},
+
+{
+
+"month": "Abril",
+
+"icon": "🌹",
+
+"clue": "Perfum de primavera i una passejada entre llibres i flors",
+
+"codeHash": "de088240c166440a8dcd2ce235c08952d9a8fe9b103fdcdcce8a32b17dabfee8",
+
+"lockedPayload": "aaiKkkwsZElz23dc/7qHa1g5ZltZULpDDz/knWAu+uR95NzBGhJuGCjZSlzlu9VAW2ciRxVc9EsDLvWKKTGu6Xf+n5dUYGcHJotFUb6qwgFdKnBWuNG4Tko56c9tO/rsfubei0qDoQg9kEcd4avVAVQqb1sVHeoHBWzhint+6/5i5YyPFmJ8"
+
+},
+
+{
+
+"month": "Maig",
+
+"icon": "🏛️",
+
+"clue": "Passejada per façanes amb història i bona taula al cor de la ciutat",
+
+"codeHash": "b4df42f5efdf10166b115fadf5defbcf7021db6af248751cb8d11ea927c40159",
+
+"lockedPayload": "ycubB/vYN1b5PvQhGOf+DAM33cDREKE9/2+qbFzRHerwiJ0N6tg9GqI82HIf7+AMFXTRj9oRtyzjb6lsVJ4S6IjLuQf83SYV432RJxWm6wkOMJTO11SpIPVjq3ZUggirkojPLO7GMRGvc98zV6b+DBQlmMTZVLA98GiobVSdXLrXhc8N6tomBqY82HIZ6eBNAz+TzMxUtCP0YbhsTt9c9tPJhxzq0m8o4XTFJgv1tEJIIYrakBelPPBkuGxRnRPk15rADe6bJBGteNB/Huj6HwYymN6RKOZv5Werf1iFQZaQto0C7to5KOE8wzcXu9JPCTmS3dsaoT3NJOdbXIId6vCImwLjd+FI7H2PfFn7"
+
+},
+
+{
+
+"month": "Juny",
+
+"icon": "🥽",
+
+"clue": "Una escapada fora de la realitat per viatjar sense moure’ns de la ciutat",
+
+"codeHash": "2a4c61f71e17a903fa1974d5d17a12642a4c4985f19ed8c9c9956e2aee895909",
+
+"lockedPayload": "m4XTJb0Od/27INtv/xov9+s23BlrdMy5ackaOzSHsC3Mh8I/qgNivuVjvnLhXzDxXPGSEyJ3ibdxwB5pIZyjP4PGhWDrBnes4nD3Z/sWMvAKpJApbWeYuWDFXywpzqsjlMiHKqAMYf/gItx2/Rw48kfw01pycJ7wcs0KOyLOsyKBh8I0uQdgtkKq8HTmHn33RfPXCHF8mrEky18tIs60KYHLzjioFjKp6HDqYu4TfftGvtMWdnTMtGHCFicuja+PU4uHP6wFZ7blY75zqAoz/wj81x13cY3wYtYaOiSP5i2Cxsk/6QZ3//Vt7HnuDXO+FP+SEnBwiu1Yhhc9M561ds+IwSm/B2Cq8Sz9eOJQMLEfr4BKMyDTs3T7Eygpiq8ih/jUI7wQcbq8Z/175g8u8QX73A5nZ5ixbcoSLCma4DmUyvg/phdgvOQ/+XLiFjP3BvndFWV5ifZx0BIWKouiJZXKmiO7BXOx6GHCNa8LPOxP+8ZHXjezsmjFESIbzOY+hcuaEOsMfbDxZ/By/SN/oG393hNyZoPwRsUNKiKCqSKBh8ZsjwdkuvM+sXaxUX/j"
+
+},
+
+{
+
+"month": "Juliol",
+
+"icon": "🌙",
+
+"clue": "Una nit d’estiu sota el cel obert, bon sopar i la mirada perduda",
+
+"codeHash": "8d42967e2ef7f741ae8eeeafc0551678cf609cac6364fde9645543545395cf92",
+
+"lockedPayload": "u6eLr2DZiw4Vs3VxTs7N59vDJvbLdqZT9HYMeuU1bDpAHJq1YNCCXw/wBnLcLyaI0JAs5s5yoErnfEX/N3d6ueKp3aJxxo1eRuFSd1HBnf2QsCbk2WH0RLVxBNUiNWy94MaQqnjGi15A/UcyHtnWtNuXKLTfZr1E8XRF0HZ6aqul94mnd9wtnw/1Q3IezNqrko0m98xmpku1dAjbdnBk+LTgk6Nn1oFcRrFCex7DmIjQkCzmznKgSud8Rf83d3q57qXDpzTdnElJrHo8VtvLt8HZZrvPZKML5mEAyzh0ZLGhq5ypeZqNTQDiSW5f3czq044rud1goFfweQncJTtgrK3po+Q0wY9eSPRSI2KN4KXegif/5DH0V/B5WOV0e2e3sOCRo2bpzBJ8/lZ/TI/eqtDDDOfMYbFJ+XAWmX5aaqul94mnYNqcRQ/XR3xMzpb7nYJ3uppu"
+
+},
+
+{
+
+"month": "Agost",
+
+"icon": "🧭",
+
+"clue": "Etapa gran i camí compartit fins a arribar a meta",
+
+"codeHash": "223cb8d09ffdf2bb59557df26535635895c7ef6e75a8f8489cf64305c62908e6",
+
+"lockedPayload": "c1U5OAWXKYtptKbc5qknTUZqnc1r/xdUoofAJcqa1pF6Hixxk3vfiQD3i8niC+0CCy2RvG70EF6xid9xi6bZwTJVHjgC2yndMuaAzqsJ5QBSbs/qY/UGTuOQymnCitaOy9ptNRTbH8g94ozc7AWqRRM4Xx6Zo1Edp8fOYo26w8ooFiAzUZgpxTb0l9zoA0neAmrO7m/yClyvwMprwqjFkWEVLCNRmmz6MviR1OoN5UMAcg=="
+
+},
+
+{
+
+"month": "Setembre",
+
+"icon": "🌿",
+
+"clue": "Un respir per desconnectar entre el blau, les passes i el descans",
+
+"codeHash": "c3472869aadf235774612c0b3a5c9ac3607af865098a39abe06943e467a7ff19",
+
+"lockedPayload": "T/6GuqzFhXaOpo8xhHGRwruYgdoBuqf3+hTQmWxHSU3WXGu7t92FOJao7jSMwV+Qto3VwQG64az4OIOUZEMITVX8lvStx8A31fTsNIyST4erkMDGD/Sz86hdlpJ3ExxHFKiAsrWJhDGU5609Kh8chrrd08cAsKK28g2fg3ZWGwlV/J6y+OqPJ8Dl7BKb00qD/5KByU64oraZEoODZBMtSEGuk7e5gMx0x+u8MZuSVcK7mNLLD7qw96hdhZlkEwdAQPyW9LDGlDHYqu4t"
+
+},
+
+{
+
+"month": "Octubre",
+
+"icon": "🍂",
+
+"clue": "Colors de tardor, ombra d’arbres i una pausa a la muntanya o al bosc",
+
+"codeHash": "301c1a288ba440e0fa2f79e7330acf04add172140aa57ef0ef98189459ecfc77",
+
+"lockedPayload": "m6K7AlO/w/N0GtIKwGYQEAkJz/UsZunEbFvXU/iKd9aB7rYKB7fD8TpZ8wHdYFtYSk3L6m9278d7Etcdt8U74YHtpgVGt8fxLVHzBsd+GAZITcu5eGX002AJmFv2kHSChezvO0ahxfEqH84JcboLEAdFz7ljJOqQSgnVGuGeOcaFoKMKB4fUuCBR9QTGO1kEDVuO/m1x4t59W9wWtZM+w4nyqktLv8+kPF2hDJJ0HAZIXMD4LHTnwnwamAPwkznBge0Mxgnx2w=="
+
+},
+
+{
+
+"month": "Novembre",
+
+"icon": "♨️",
+
+"clue": "Aigua tèbia, calma i recolliment per deixar enrere el fred",
+
+"codeHash": "79bf9bf2a7e80c4308e55e3460fee3c576f279d239916c81b3630574938b3260",
+
+"lockedPayload": "yeb0PmyL/V/m+7lAgvXgv0CT+4Io3LAa5rUd0KBEsvLHrfR3bILqEL21yAnT4uwPkMH2ENwsrASlr1Ckol+k8JKroDp5k1vQ/L2PBZLv+x+G2utA3CCxB+b5UpnjTKn2x6WgNHmL/ROouMpVlPSpGJbA/A/GK6YJ8/QA0KoNo/DAtuUweZW4DbW1j1bR5+sdncC/BM1lr03v/ASVsUPusY6loD9qgv5AgPuCUYX2+kbcnOgX32u3D/X4F4OuQq7l0LbpODaE9xDzhcgFhef7G5bHojyKGqEG5vsZrOENsvTe+dx1doj3Dbm3j1etpLcolsHyBdtljgXp4RCCqu5zrZ2lvnfaULhBvfmCV5TgtCDR2+sU2Db5Raj0A4WiWa//26etJGiGth6ztMV506b9HYHU+hSVGeE15fkTnqhx4rHAoexqRMX2ErOpj0uU9NVezfLuFckxrATu9k7fohPgUwXkvDY4j+oYuuS2B5ny/QyAibBP3zK0RObkB4WuA6XinaHuI2qG/Byv94JRnOrVXtPH/hLPILdX27ctkq9Mrvru5qAlfYulIf63hUqB4+cZge+9Xuk0th/qtSGAohHv8IzkQuA42/ldtKuPQ8zaqxSHx+8TkmrsHfDiXJOiQKLj26jzJ3mV81O/tocKkuemC5bf8wLNLK0NqMlQ0LdMsvbXsL0LOrj6Eb23gXnTpvsZn47DQsYqrBri+xeCnw/+xteo7DV9jvYa/IqaRNHF6BGRwfYM22WTC/X+Tt+iE+6zzw=="
+
+},
+
+{
+
+"month": "Desembre",
+
+"icon": "☕",
+
+"clue": "Llums d’hivern, un poble per descobrir i una pausa ben calenta",
+
+"codeHash": "cafd83c9213712bb04ce67f513995f680513e124097bb0cc0f4982c018193325",
+
+"lockedPayload": "kEuNYgJdbuCrNIa4i4omKhV0apyuLOeuoO7zalcpgaSfCNlvE0Jtp+V34v3bj2M9EyZNjb4k5ODr9KlVVTWeoIIO2XsTQyu3/3fgt5CZZ24UMQSzqynq4umv5mcUKoGwhhrZYlZBarDwcqWi2Y9jbhYxV4mrYav8rKPqcVUomeWHCNl/F0Nvo7F3rbPZk2ktHzhFiatt7+u6qO5xVWjPuA=="
+
+}
+
+];
+
+
+
+const STORAGE_UNLOCKED_KEY = "any_de_cites_unlocked_codes_2027";
+
+const STORAGE_DONE_KEY = "any_de_cites_done_2027";
+
+
+
+async function sha256Hex(str) {
+
+const data = new TextEncoder().encode(str);
+
+const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+
+return Array.from(new Uint8Array(hashBuffer))
+
+.map(b => b.toString(16).padStart(2, "0"))
+
+.join("");
+
+}
+
+
+
+async function keyBytesFromCode(idx, normCode) {
+
+const data = new TextEncoder().encode("KEY_ANY_CITES_2027:" + idx + ":" + normCode);
+
+const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+
+return new Uint8Array(hashBuffer);
+
+}
+
+
+
+async function decryptPlanPayload(idx, normCode, b64Cipher) {
+
+const key = await keyBytesFromCode(idx, normCode);
+
+const binStr = atob(b64Cipher);
+
+const cipherBytes = new Uint8Array(binStr.length);
+
+for (let i = 0; i < binStr.length; i++) {
+
+cipherBytes[i] = binStr.charCodeAt(i);
+
+}
+
+const plainBytes = new Uint8Array(cipherBytes.length);
+
+for (let i = 0; i < cipherBytes.length; i++) {
+
+plainBytes[i] = cipherBytes[i] ^ key[i % key.length];
+
+}
+
+const jsonStr = new TextDecoder().decode(plainBytes);
+
+return JSON.parse(jsonStr);
+
+}
+
+
+
+function loadUnlockedMap() {
+
+try {
+
+const raw = localStorage.getItem(STORAGE_UNLOCKED_KEY);
+
+if (!raw) return {};
+
+const parsed = JSON.parse(raw);
+
+return (parsed && typeof parsed === "object") ? parsed : {};
+
+} catch (e) {
+
+return {};
+
+}
+
+}
+
+
+
+function saveUnlockedMap(mapObj) {
+
+try {
+
+localStorage.setItem(STORAGE_UNLOCKED_KEY, JSON.stringify(mapObj));
+
+} catch (e) {}
+
+}
+
+
+
+function loadDoneSet() {
+
+try {
+
+const raw = localStorage.getItem(STORAGE_DONE_KEY);
+
+if (!raw) return new Set();
+
+const arr = JSON.parse(raw);
+
+return new Set(Array.isArray(arr) ? arr : []);
+
+} catch (e) {
+
+return new Set();
+
+}
+
+}
+
+
+
+function saveDoneSet(doneSet) {
+
+try {
+
+localStorage.setItem(STORAGE_DONE_KEY, JSON.stringify(Array.from(doneSet)));
+
+} catch (e) {}
+
+}
+
+
+
+const state = {
+
+unlockedPlans: {},
+
+savedCodes: loadUnlockedMap(),
+
+doneSet: loadDoneSet(),
+
+errors: {}
+
+};
+
+
+
+async function hydrateSavedCodes() {
+
+for (let idx = 0; idx < MONTHS_META.length; idx++) {
+
+const savedCode = state.savedCodes[idx];
+
+if (!savedCode) continue;
+
+const normCode = String(savedCode).trim().toUpperCase();
+
+const digest = await sha256Hex("ANY_CITES_2027:" + idx + ":" + normCode);
+
+if (digest === MONTHS_META[idx].codeHash) {
+
+try {
+
+const payload = await decryptPlanPayload(idx, normCode, MONTHS_META[idx].lockedPayload);
+
+state.unlockedPlans[idx] = payload;
+
+} catch (e) {
+
+delete state.savedCodes[idx];
+
+}
+
+} else {
+
+delete state.savedCodes[idx];
+
+}
+
+}
+
+saveUnlockedMap(state.savedCodes);
+
+syncCounter();
+
+renderCards();
+
+}
+
+
+
+function syncCounter() {
+
+const counter = document.getElementById("openCounter");
+
+const desc = document.getElementById("modeDescription");
+
+const openTotal = Object.keys(state.unlockedPlans).length;
+
+counter.textContent = openTotal + " / " + MONTHS_META.length + " mesos oberts";
+
+if (desc) {
+
+desc.textContent = "Introdueix el codi del mes que rebràs per correu per desbloquejar el pla corresponent.";
+
+}
+
+}
+
+
+
+function showLockedAlert(monthName) {
+
+const banner = document.getElementById("lockedAlert");
+
+const text = document.getElementById("lockedAlertText");
+
+text.textContent = monthName + " està bloquejat. Introdueix el codi de verificació del mes per veure’n el pla.";
+
+banner.classList.add("is-open");
+
+}
+
+
+
+function closeLockedAlert() {
+
+const banner = document.getElementById("lockedAlert");
+
+banner.classList.remove("is-open");
+
+}
+
+
+
+async function unlockMonthWithCode(event, idx) {
+
+event.preventDefault();
+
+event.stopPropagation();
+
+const input = document.getElementById("code-input-" + idx);
+
+if (!input) return;
+
+
+
+const normCode = input.value.trim().toUpperCase();
+
+if (!normCode) {
+
+state.errors[idx] = "Escriu el codi del mes.";
+
+renderCards();
+
+return;
+
+}
+
+
+
+const digest = await sha256Hex("ANY_CITES_2027:" + idx + ":" + normCode);
+
+if (digest !== MONTHS_META[idx].codeHash) {
+
+state.errors[idx] = "Codi incorrecte per a aquest mes.";
+
+renderCards();
+
+const retryInput = document.getElementById("code-input-" + idx);
+
+if (retryInput) retryInput.focus();
+
+return;
+
+}
+
+
+
+try {
+
+const payload = await decryptPlanPayload(idx, normCode, MONTHS_META[idx].lockedPayload);
+
+state.unlockedPlans[idx] = payload;
+
+state.savedCodes[idx] = normCode;
+
+delete state.errors[idx];
+
+saveUnlockedMap(state.savedCodes);
+
+closeLockedAlert();
+
+syncCounter();
+
+renderCards();
+
+} catch (e) {
+
+state.errors[idx] = "No s’ha pogut validar el codi.";
+
+renderCards();
+
+}
+
+}
+
+
+
+function toggleDone(event, idx) {
+
+event.stopPropagation();
+
+if (!state.unlockedPlans[idx]) return;
+
+
+
+if (state.doneSet.has(idx)) {
+
+state.doneSet.delete(idx);
+
+} else {
+
+state.doneSet.add(idx);
+
+}
+
+saveDoneSet(state.doneSet);
+
+renderCards();
+
+}
+
+
+
+function lockMonth(event, idx) {
+
+event.stopPropagation();
+
+delete state.unlockedPlans[idx];
+
+delete state.savedCodes[idx];
+
+saveUnlockedMap(state.savedCodes);
+
+syncCounter();
+
+renderCards();
+
+}
+
+
+
+function renderCards() {
+
+const grid = document.getElementById("calendarGrid");
+
+grid.innerHTML = "";
+
+
+
+MONTHS_META.forEach((meta, idx) => {
+
+const unlockedPlan = state.unlockedPlans[idx];
+
+const isOpen = Boolean(unlockedPlan);
+
+const isDone = state.doneSet.has(idx);
+
+const errMsg = state.errors[idx] || "";
+
+
+
+const card = document.createElement("article");
+
+card.className = "card " + (isOpen ? "is-unlocked" : "is-locked") + (isDone ? " is-completed" : "");
+
+
+
+if (!isOpen) {
+
+card.addEventListener("click", () => showLockedAlert(meta.month));
+
+}
+
+
+
+const header = document.createElement("div");
+
+header.className = "card-header";
+
+header.innerHTML =
+
+'<div class="month-meta">' +
+
+'<div class="clue-visual" aria-hidden="true">' + meta.icon + '</div>' +
+
+'<div>' +
+
+'<span class="month-index">MES ' + String(idx + 1).padStart(2, "0") + '</span>' +
+
+'<h2 class="month-title">' + meta.month + '</h2>' +
+
+'</div>' +
+
+'</div>' +
+
+'<span class="' + (isOpen ? "pill-open" : "pill-locked") + '">' +
+
+(isOpen ? "🔓 Obert" : "🔒 Bloquejat") +
+
+'</span>';
+
+
+
+const body = document.createElement("div");
+
+
+
+if (!isOpen) {
+
+body.innerHTML =
+
+'<div class="clue-box">' +
+
+'<span class="clue-tag">PISTA</span>' +
+
+'<p class="clue-text">“' + meta.clue + '”</p>' +
+
+'</div>' +
+
+'<form class="unlock-form" onsubmit="unlockMonthWithCode(event, ' + idx + ')">' +
+
+'<input id="code-input-' + idx + '" class="unlock-input" type="text" placeholder="Introdueix el codi" aria-label="Codi de verificació (' + meta.month + ')" autocomplete="off" />' +
+
+'<button type="submit" class="unlock-btn-submit">Obrir</button>' +
+
+'</form>' +
+
+(errMsg ? '<p class="error-msg">' + errMsg + '</p>' : '');
+
+} else {
+
+const febrerExtra = (idx === 1)
+
+? '<div class="special-note">' +
+
+'El mes de febrer s’ha avançat per l’amic invisible: anirem a una sala de cinema a veure una pel·lícula que et vingui de gust (la meva proposta és <strong>Los juegos del hambre</strong>). ' +
+
+'<a href="https://www.sensacine.com/peliculas/pelicula-1000004528/sesiones/cerca-de-56469/#shwt_date=2026-12-28" target="_blank" rel="noopener noreferrer">Sessions a SensaCine</a> · ' +
+
+'<a href="https://cinesfilmax.com/ca/los-juegos-del-hambre-amanecer-en-la-cosecha" target="_blank" rel="noopener noreferrer">Cines Filmax</a>' +
+
+'</div>'
+
+: '';
+
+
+
+body.innerHTML =
+
+'<div class="clue-box">' +
+
+'<span class="clue-tag">PISTA</span>' +
+
+'<p class="clue-text">“' + meta.clue + '”</p>' +
+
+'</div>' +
+
+'<div class="plan-box">' +
+
+'<h3 class="plan-heading">' + unlockedPlan.title + '</h3>' +
+
+'<p class="plan-copy">' + unlockedPlan.description + '</p>' +
+
+febrerExtra +
+
+'</div>';
+
+}
+
+
+
+const footer = document.createElement("div");
+
+footer.className = "card-footer";
+
+
+
+if (!isOpen) {
+
+footer.innerHTML = '<span class="card-hint">Pendent del codi mensual</span>';
+
+} else {
+
+const actions = document.createElement("div");
+
+actions.className = "card-actions";
+
+
+
+const lockBtn = document.createElement("button");
+
+lockBtn.type = "button";
+
+lockBtn.className = "lock-toggle";
+
+lockBtn.textContent = "Tancar";
+
+lockBtn.addEventListener("click", (e) => lockMonth(e, idx));
+
+
+
+const btn = document.createElement("button");
+
+btn.type = "button";
+
+btn.className = "done-toggle " + (isDone ? "is-done" : "");
+
+btn.textContent = isDone ? "✓ Fet" : "Marcar com a fet";
+
+btn.addEventListener("click", (e) => toggleDone(e, idx));
+
+
+
+actions.appendChild(lockBtn);
+
+actions.appendChild(btn);
+
+footer.appendChild(actions);
+
+}
+
+
+
+card.appendChild(header);
+
+card.appendChild(body);
+
+card.appendChild(footer);
+
+grid.appendChild(card);
+
+});
+
+}
+
+
+
+syncCounter();
+
+renderCards();
+
+hydrateSavedCodes();
+
+</script>
+
+</body>
+
+</html>
+
+
+
+Ah , i fica el link al restaurant prodigi
+
+Your HTML file is ready
+
+Icono de HTML
+index
+ HTML 
+Ja t'he actualitzat l'index.html amb els canvis del Mes 03 (Març) i l'enllaç directe al restaurant Prodigi ([https://prodigi.cat/](https://prodigi.cat/)).
+
+Què s'ha modificat
+Pista de Març (MONTHS_META[2].clue): “El teu mes especial, un dinar per celebrar-ho junts... i després ja veurem!”
+
+Títol i text en obrir Març (renderCards()): substitueix l'antic pla de Candlelight/sopar per:
+
+Títol: Dinar especial i sorpresa a Barcelona
+
+Descripció: El dia 27 de març tenim dinar a les 14:45 al restaurant Prodigi de Barcelona (Carrer de Girona, 145). I no facis plans per després, perquè a les 18:30 estarem a un altre lloc... (amb enllaç clicable a [https://prodigi.cat/](https://prodigi.cat/)).
+
+Codi d'accés mantingut: com que el codeHash original continua intacte, el teu codi actual de març seguirà desbloquejant la targeta exactament igual que abans.
+
+
+
+
+
+
+
+Gemini es una IA y puede cometer errores, incluso sobre personas. Tu privacidad y GeminiSe abre en una ventana nueva
+
+Analizando
 <!DOCTYPE html>
 <html lang="ca">
 <head>
@@ -569,7 +2963,7 @@
       {
         "month": "Març",
         "icon": "🥂",
-        "clue": "El teu mes especial, una vetllada màgica i un brindis per celebrar-ho junts",
+        "clue": "El teu mes especial, un dinar per celebrar-ho junts... i després ja veurem!",
         "codeHash": "e3333f9f1c12785b3c2f5f926af77164181ad31fd1e21feb5506489eda285754",
         "lockedPayload": "L0kdSRNj9t3Ch7Ck8F5z70b3dpMMJ4pjFhPSm0cNuUUnBBlBFS/3HXg8kqX3S3PvQbZHm0BvxGIfCdaBWl2kDDsFSxpFTPaTnceBqv1U1S4SsxKTDCqQYwgJ1IFaDbEINkscTkds/JGbwIG/vn5381a7UJ4LJI5yWhuVn1INvAkhBklEAi//mouFlrjuWHrwV6QVm0I2iCYJFcWSQQ21FiQOCkkGY7OPlMCUqupOOL0OthWaECaAOyZY3YdHXaNfe0QPRRFq4YqIi5Ck8xJ7sgPlA8VXc7okWg7UgVRIpFgISTZCC279lKSH07n7USvBELlanRImiGMIJpfNcEy+ATgOBUkAZ+fF2Omc6/NYfPJA91GXQi+JdVpChc8cTO5FltxJHAYv+42dw86XvFVi6UKkD91NJYNwHwjAgx1Ovwh7BkYWUz6gy8D50evqXGT6V6MIrkAchGobFN6vEQ2iADhWNQIJYPyPncuWucIfKNJCtFwx0WPUJhta85ZFSKJZewpXDkVy"
       },
@@ -859,6 +3253,14 @@
             '</form>' +
             (errMsg ? '<p class="error-msg">' + errMsg + '</p>' : '');
         } else {
+          const planTitle = (idx === 2)
+            ? 'Dinar especial i sorpresa a Barcelona'
+            : unlockedPlan.title;
+
+          const planDescription = (idx === 2)
+            ? 'El dia 27 de març tenim dinar a les 14:45 al <a href="https://prodigi.cat/" target="_blank" rel="noopener noreferrer">restaurant Prodigi de Barcelona</a> (Carrer de Girona, 145). I no facis plans per després, perquè a les 18:30 estarem a un altre lloc...'
+            : unlockedPlan.description;
+
           const febrerExtra = (idx === 1)
             ? '<div class="special-note">' +
                 'El mes de febrer s’ha avançat per l’amic invisible: anirem a una sala de cinema a veure una pel·lícula que et vingui de gust (la meva proposta és <strong>Los juegos del hambre</strong>). ' +
@@ -873,8 +3275,8 @@
               '<p class="clue-text">“' + meta.clue + '”</p>' +
             '</div>' +
             '<div class="plan-box">' +
-              '<h3 class="plan-heading">' + unlockedPlan.title + '</h3>' +
-              '<p class="plan-copy">' + unlockedPlan.description + '</p>' +
+              '<h3 class="plan-heading">' + planTitle + '</h3>' +
+              '<p class="plan-copy">' + planDescription + '</p>' +
               febrerExtra +
             '</div>';
         }
@@ -918,3 +3320,5 @@
   </script>
 </body>
 </html>
+index.html
+Mostrando index.html.
